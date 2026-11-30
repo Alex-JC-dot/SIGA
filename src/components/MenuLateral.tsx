@@ -10,6 +10,7 @@ const OPCIONES = [
   { href: "/ventas", icono: "↑", texto: "Ventas y despachos" },
   { href: "/inventario", icono: "▣", texto: "Inventario" },
   { href: "/cobros", icono: "§", texto: "Cuentas por cobrar" },
+  { href: "/cierre", icono: "◫", texto: "Cierre de caja" },
   { href: "/costos", icono: "Bs", texto: "Costos y márgenes" },
   { href: "/gastos", icono: "◧", texto: "Gastos" },
   { href: "/reportes", icono: "▤", texto: "Reportes" },

@@ -115,4 +115,36 @@ CREATE TABLE IF NOT EXISTS gasto (
   importe    REAL NOT NULL CHECK (importe > 0),
   destino    TEXT NOT NULL CHECK (destino IN ('negocio', 'hogar'))
 );
+
+-- ============ AJUSTES DE INVENTARIO ============
+
+CREATE TABLE IF NOT EXISTS ajuste_inventario (
+  id_ajuste     INTEGER PRIMARY KEY AUTOINCREMENT,
+  fecha         TEXT NOT NULL,
+  id_producto   INTEGER NOT NULL REFERENCES producto(id_producto),
+  saldo_sistema INTEGER NOT NULL,
+  saldo_contado INTEGER NOT NULL,
+  diferencia    INTEGER NOT NULL,
+  motivo        TEXT
+);
+
+-- ============ CIERRES DE CAJA ============
+
+CREATE TABLE IF NOT EXISTS cierre (
+  id_cierre              INTEGER PRIMARY KEY AUTOINCREMENT,
+  tipo                   TEXT NOT NULL CHECK (tipo IN ('dia','mes','anio')),
+  periodo                TEXT NOT NULL,
+  estado                 TEXT NOT NULL DEFAULT 'cerrado' CHECK (estado IN ('cerrado','reabierto')),
+  version                INTEGER NOT NULL DEFAULT 1,
+  fecha_cierre           TEXT NOT NULL,
+  fondo_inicial          REAL,
+  ventas_contado_digital REAL,
+  efectivo_esperado      REAL,
+  efectivo_contado       REAL,
+  diferencia             REAL,
+  observacion            TEXT,
+  motivo_reapertura      TEXT,
+  resumen                TEXT NOT NULL,
+  UNIQUE (tipo, periodo)
+);
 `;
