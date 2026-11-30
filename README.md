@@ -17,6 +17,7 @@ Sistema de registro e inventario para el emprendimiento de envasado y distribuci
 | **Cierre de caja** | Cierre del día con arqueo de billetes y monedas, y vista mensual con resultado, flujo de caja y producción; exporta a Excel e imprime |
 | **Costos y márgenes** | Costo y margen por presentación; avisa si una presentación se vende por debajo de su costo |
 | **Gastos** | Gastos del mes separados entre **negocio** y **hogar** |
+| **Reportes** | Reporte del mes: resultado, flujo de caja, ventas por producto y cliente, producción, inventario valorizado y contraste con el informe; exporta a Excel e imprime |
 | **Clientes y proveedores** | Catálogos y carga de deudas anteriores al sistema |
 
 <table>
@@ -109,6 +110,7 @@ src/
 │   ├── cierre/                   Cierre de caja (día y mes)
 │   ├── costos/                   Costos y márgenes
 │   ├── gastos/                   Gastos negocio / hogar
+│   ├── reportes/                 Reporte mensual (usa la vista mensual del cierre)
 │   ├── clientes-proveedores/     Clientes, proveedores y deudas anteriores
 │   └── api/<módulo>/route.ts     Servidor de cada módulo
 ├── components/                   Menú, tablas, indicadores, elementos de agua, pantalla de entrada
