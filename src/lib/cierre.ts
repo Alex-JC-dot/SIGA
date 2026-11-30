@@ -148,7 +148,7 @@ export function resumenDia(fecha: string, entradas?: EntradasCajaDia): ResumenDi
               ), '') AS detalle
        FROM venta v
        JOIN cliente c ON c.id_cliente = v.id_cliente
-       WHERE v.fecha = ?
+       WHERE v.fecha = ? AND v.saldo_inicial = 0
        ORDER BY v.id_venta ASC`
     )
     .all(fecha) as VentaFila[];
@@ -173,7 +173,7 @@ export function resumenDia(fecha: string, entradas?: EntradasCajaDia): ResumenDi
        FROM venta_detalle d
        JOIN venta v ON v.id_venta = d.id_venta
        JOIN producto p ON p.id_producto = d.id_producto
-       WHERE v.fecha = ?`
+       WHERE v.fecha = ? AND v.saldo_inicial = 0`
     )
     .all(fecha) as Array<{
     paquetes: number;
@@ -660,7 +660,7 @@ export function diasSinCierreEnMes(mes: string): string[] {
   const filas = db
     .prepare(
       `SELECT DISTINCT fecha FROM (
-         SELECT fecha FROM venta WHERE strftime('%Y-%m', fecha) = ?
+         SELECT fecha FROM venta WHERE strftime('%Y-%m', fecha) = ? AND saldo_inicial = 0
          UNION
          SELECT fecha FROM cobro WHERE strftime('%Y-%m', fecha) = ?
          UNION
@@ -690,7 +690,7 @@ function resumenMesBase(mes: string) {
       `SELECT COALESCE(SUM(total), 0) AS total,
               COALESCE(SUM(CASE WHEN condicion = 'contado' THEN total ELSE 0 END), 0) AS contado,
               COALESCE(SUM(CASE WHEN condicion = 'credito' THEN total ELSE 0 END), 0) AS credito
-       FROM venta WHERE strftime('%Y-%m', fecha) = ?`
+       FROM venta WHERE strftime('%Y-%m', fecha) = ? AND saldo_inicial = 0`
     )
     .get(mes) as { total: number; contado: number; credito: number };
 
@@ -700,7 +700,7 @@ function resumenMesBase(mes: string) {
        FROM venta_detalle d
        JOIN venta v ON v.id_venta = d.id_venta
        JOIN producto p ON p.id_producto = d.id_producto
-       WHERE strftime('%Y-%m', v.fecha) = ?`
+       WHERE strftime('%Y-%m', v.fecha) = ? AND v.saldo_inicial = 0`
     )
     .all(mes) as Array<{ paquetes: number; presentacion_ml: number; unid_por_paquete: number }>;
 
@@ -837,7 +837,7 @@ export function resumenMes(mes: string): ResumenMes {
               COALESCE(SUM(d.importe), 0) AS importe
        FROM producto p
        LEFT JOIN (
-         venta_detalle d JOIN venta v ON v.id_venta = d.id_venta AND strftime('%Y-%m', v.fecha) = ?
+         venta_detalle d JOIN venta v ON v.id_venta = d.id_venta AND strftime('%Y-%m', v.fecha) = ? AND v.saldo_inicial = 0
        ) ON d.id_producto = p.id_producto
        GROUP BY p.id_producto, p.nombre, p.presentacion_ml, p.unid_por_paquete`
     )
@@ -883,7 +883,7 @@ export function resumenMes(mes: string): ResumenMes {
               MAX(v.fecha) AS ultima_compra
        FROM venta v
        JOIN cliente c ON c.id_cliente = v.id_cliente
-       WHERE strftime('%Y-%m', v.fecha) = ?
+       WHERE strftime('%Y-%m', v.fecha) = ? AND v.saldo_inicial = 0
        GROUP BY c.id_cliente, c.nombre
        ORDER BY importe DESC`
     )
@@ -929,10 +929,10 @@ export function resumenMes(mes: string): ResumenMes {
       `SELECT c.id_cliente, c.nombre, ROUND(SUM(v.total), 2) AS total_mes_anterior
        FROM venta v
        JOIN cliente c ON c.id_cliente = v.id_cliente
-       WHERE strftime('%Y-%m', v.fecha) = ?
+       WHERE strftime('%Y-%m', v.fecha) = ? AND v.saldo_inicial = 0
          AND NOT EXISTS (
            SELECT 1 FROM venta v2
-           WHERE v2.id_cliente = c.id_cliente AND strftime('%Y-%m', v2.fecha) = ?
+           WHERE v2.id_cliente = c.id_cliente AND strftime('%Y-%m', v2.fecha) = ? AND v2.saldo_inicial = 0
          )
        GROUP BY c.id_cliente, c.nombre
        ORDER BY total_mes_anterior DESC`
@@ -951,7 +951,7 @@ export function resumenMes(mes: string): ResumenMes {
               COALESCE(SUM((SELECT SUM(d.paquetes) FROM venta_detalle d WHERE d.id_venta = v.id_venta)), 0) AS paquetes,
               ROUND(SUM(v.total), 2) AS total
        FROM venta v
-       WHERE strftime('%Y-%m', v.fecha) = ?
+       WHERE strftime('%Y-%m', v.fecha) = ? AND v.saldo_inicial = 0
        GROUP BY v.fecha
        ORDER BY v.fecha ASC`
     )
@@ -1018,7 +1018,7 @@ export function resumenMes(mes: string): ResumenMes {
                         WHERE e.id_producto = p.id_producto AND l.estado = 'cerrado' AND strftime('%Y-%m', l.fecha) = ?), 0) AS producidos,
               COALESCE((SELECT SUM(d.paquetes)
                         FROM venta_detalle d JOIN venta v ON v.id_venta = d.id_venta
-                        WHERE d.id_producto = p.id_producto AND strftime('%Y-%m', v.fecha) = ?), 0) AS vendidos
+                        WHERE d.id_producto = p.id_producto AND strftime('%Y-%m', v.fecha) = ? AND v.saldo_inicial = 0), 0) AS vendidos
        FROM producto p
        ORDER BY p.id_producto`
     )

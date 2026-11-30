@@ -32,19 +32,38 @@ function aleatorio(semilla: number) {
   };
 }
 
+/** Las 5 presentaciones del informe (Tabla 29), con su precio y el stock mínimo sugerido. */
+export const PRODUCTOS_INICIALES = [
+  { nombre: "Alcohol 96° 1 litro", ml: 1000, unidades: 12, precio: 130, stockMinimo: 300 },
+  { nombre: "Alcohol 96° 500 ml", ml: 500, unidades: 24, precio: 216, stockMinimo: 40 },
+  { nombre: "Alcohol 96° 250 ml", ml: 250, unidades: 24, precio: 110, stockMinimo: 60 },
+  { nombre: "Alcohol 96° 100 ml", ml: 100, unidades: 50, precio: 95, stockMinimo: 100 },
+  { nombre: "Desinfectante 70° 1 litro", ml: 1000, unidades: 8, precio: 80, stockMinimo: 50 },
+];
+
+/**
+ * Catálogo mínimo para empezar a usar el sistema: las presentaciones y su fila de
+ * inventario en 0. Lo usan los datos de ejemplo y la base limpia (npm run base-limpia).
+ * Devuelve los id de los productos en el mismo orden de PRODUCTOS_INICIALES.
+ */
+export function cargarCatalogoInicial(db: Database.Database): number[] {
+  const insProducto = db.prepare(
+    "INSERT INTO producto (nombre, presentacion_ml, unid_por_paquete, precio_vigente) VALUES (?, ?, ?, ?)"
+  );
+  const insInventario = db.prepare("INSERT INTO inventario (id_producto, saldo_paquetes, stock_minimo) VALUES (?, 0, ?)");
+  return PRODUCTOS_INICIALES.map((p) => {
+    const id = Number(insProducto.run(p.nombre, p.ml, p.unidades, p.precio).lastInsertRowid);
+    insInventario.run(id, p.stockMinimo);
+    return id;
+  });
+}
+
 export function cargarDatosDeEjemplo(db: Database.Database): void {
   const rnd = aleatorio(96);
 
   db.transaction(() => {
     // ---------- Productos (Tabla 29) ----------
-    const insProducto = db.prepare(
-      "INSERT INTO producto (nombre, presentacion_ml, unid_por_paquete, precio_vigente) VALUES (?, ?, ?, ?)"
-    );
-    const P1L = Number(insProducto.run("Alcohol 96° 1 litro", 1000, 12, 130).lastInsertRowid);
-    const P500 = Number(insProducto.run("Alcohol 96° 500 ml", 500, 24, 216).lastInsertRowid);
-    const P250 = Number(insProducto.run("Alcohol 96° 250 ml", 250, 24, 110).lastInsertRowid);
-    const P100 = Number(insProducto.run("Alcohol 96° 100 ml", 100, 50, 95).lastInsertRowid);
-    const PDES = Number(insProducto.run("Desinfectante 70° 1 litro", 1000, 8, 80).lastInsertRowid);
+    const [P1L, P500, P250, P100, PDES] = cargarCatalogoInicial(db);
 
     const productos = {
       [P1L]: { litros: 12, precio: 130 },
@@ -161,14 +180,13 @@ export function cargarDatosDeEjemplo(db: Database.Database): void {
     }
 
     // ---------- Inventario actual (saldo tras conteo físico inicial) ----------
-    const insInv = db.prepare(
-      "INSERT INTO inventario (id_producto, saldo_paquetes, stock_minimo, ubicacion) VALUES (?, ?, ?, ?)"
-    );
-    insInv.run(P1L, 360, 300, "Estantería 1");
-    insInv.run(P500, 46, 40, "Estantería 2");
-    insInv.run(P250, 109, 60, "Estantería 2");
-    insInv.run(P100, 174, 100, "Estantería 3");
-    insInv.run(PDES, 12, 50, "Estantería 3");
+    // (las filas ya existen con saldo 0, creadas por cargarCatalogoInicial)
+    const insInv = db.prepare("UPDATE inventario SET saldo_paquetes = ?, ubicacion = ? WHERE id_producto = ?");
+    insInv.run(360, "Estantería 1", P1L);
+    insInv.run(46, "Estantería 2", P500);
+    insInv.run(109, "Estantería 2", P250);
+    insInv.run(174, "Estantería 3", P100);
+    insInv.run(12, "Estantería 3", PDES);
 
     // ---------- Gastos del mes (Tabla 9 y cap. 10.3) ----------
     const insGasto = db.prepare(

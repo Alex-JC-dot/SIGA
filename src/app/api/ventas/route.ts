@@ -13,6 +13,7 @@ export async function GET() {
                  FROM venta_detalle d JOIN producto p ON p.id_producto = d.id_producto
                 WHERE d.id_venta = v.id_venta) AS detalle
        FROM venta v JOIN cliente c ON c.id_cliente = v.id_cliente
+       WHERE v.saldo_inicial = 0 -- las deudas anteriores al sistema no son ventas registradas
        ORDER BY v.fecha DESC, v.id_venta DESC`
     )
     .all() as VentaFila[];

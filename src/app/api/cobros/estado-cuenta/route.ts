@@ -29,7 +29,8 @@ export async function GET(request: Request) {
     .prepare(
       `SELECT v.fecha AS fecha, 1 AS orden, v.id_venta AS id_ref,
               'Venta a crédito' AS tipo,
-              'Venta N.º ' || v.id_venta AS referencia,
+              CASE WHEN v.saldo_inicial = 1 THEN 'Saldo inicial · deuda anterior al sistema (N.º ' || v.id_venta || ')'
+                   ELSE 'Venta N.º ' || v.id_venta END AS referencia,
               ROUND(v.total, 2) AS cargo,
               0 AS abono
        FROM venta v

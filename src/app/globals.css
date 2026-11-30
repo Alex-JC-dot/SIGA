@@ -1700,3 +1700,10 @@ body {
   line-height: 1.7;
   color: #d9e4f1;
 }
+
+/* Texto de ayuda breve dentro de un panel */
+.ayuda {
+  font-size: 13px;
+  color: var(--texto-suave);
+  margin: -4px 0 12px;
+}

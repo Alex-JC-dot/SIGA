@@ -22,11 +22,11 @@ export async function GET() {
 
   // ---- Ventas del mes ----
   const ventas = uno<{ total: number; numero: number }>(
-    `SELECT COALESCE(SUM(total), 0) AS total, COUNT(*) AS numero FROM venta WHERE ${DEL_MES}`
+    `SELECT COALESCE(SUM(total), 0) AS total, COUNT(*) AS numero FROM venta WHERE saldo_inicial = 0 AND ${DEL_MES}`
   );
   const { paquetes } = uno<{ paquetes: number }>(
     `SELECT COALESCE(SUM(d.paquetes), 0) AS paquetes
-     FROM venta_detalle d JOIN venta v ON v.id_venta = d.id_venta
+     FROM venta_detalle d JOIN venta v ON v.id_venta = d.id_venta AND v.saldo_inicial = 0
      WHERE strftime('%Y-%m', v.fecha) = strftime('%Y-%m', 'now', 'localtime')`
   );
 
@@ -70,7 +70,7 @@ export async function GET() {
   if (vencidas > 0) alertas.push(`${vencidas} ventas a crédito con más de 30 días`);
 
   const { registrosMes } = uno<{ registrosMes: number }>(
-    `SELECT (SELECT COUNT(*) FROM venta WHERE ${DEL_MES})
+    `SELECT (SELECT COUNT(*) FROM venta WHERE saldo_inicial = 0 AND ${DEL_MES})
           + (SELECT COUNT(*) FROM lote_produccion WHERE ${DEL_MES})
           + (SELECT COUNT(*) FROM compra WHERE ${DEL_MES})
           + (SELECT COUNT(*) FROM cobro WHERE ${DEL_MES})
@@ -83,7 +83,7 @@ export async function GET() {
       db
         .prepare(
           `SELECT fecha, SUM(total) AS total, COUNT(*) AS ventas FROM venta
-           WHERE fecha >= date('now', 'localtime', '-29 days') GROUP BY fecha`
+           WHERE saldo_inicial = 0 AND fecha >= date('now', 'localtime', '-29 days') GROUP BY fecha`
         )
         .all() as { fecha: string; total: number; ventas: number }[]
     ).map((f) => [f.fecha, f])
@@ -135,6 +135,7 @@ function ultimosMovimientos(limite: number /* por tipo */): Movimiento[] {
               julianday('now', 'localtime') - julianday(v.fecha) AS dias,
               (SELECT SUM(paquetes) FROM venta_detalle d WHERE d.id_venta = v.id_venta) AS paquetes
        FROM venta v JOIN cliente c ON c.id_cliente = v.id_cliente
+       WHERE v.saldo_inicial = 0
        ORDER BY v.fecha DESC, v.id_venta DESC LIMIT ?`
     )
     .all(limite) as { fecha: string; orden: number; detalle: string; importe: number; condicion: string; saldo: number; dias: number; paquetes: number }[];

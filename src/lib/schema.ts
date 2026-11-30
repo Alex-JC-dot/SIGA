@@ -8,6 +8,17 @@
 //   - El alcohol a granel NO tiene tabla propia: se calcula como
 //     litros comprados − litros que entraron a los lotes (ver lib/inventario.ts).
 
+/**
+ * Cambios a tablas que ya existían en bases creadas antes (CREATE TABLE IF NOT EXISTS no
+ * agrega columnas nuevas). Se ejecuta cada vez que se abre la base; si ya está aplicado, no hace nada.
+ */
+export function migrar(db: { prepare: (sql: string) => { all: () => unknown[] }; exec: (sql: string) => unknown }): void {
+  const columnasVenta = db.prepare("PRAGMA table_info(venta)").all() as { name: string }[];
+  if (!columnasVenta.some((c) => c.name === "saldo_inicial")) {
+    db.exec("ALTER TABLE venta ADD COLUMN saldo_inicial INTEGER NOT NULL DEFAULT 0");
+  }
+}
+
 export const SCHEMA_SQL = `
 PRAGMA foreign_keys = ON;
 
@@ -84,7 +95,10 @@ CREATE TABLE IF NOT EXISTS venta (
   id_cliente  INTEGER NOT NULL REFERENCES cliente(id_cliente),
   condicion   TEXT NOT NULL CHECK (condicion IN ('contado', 'credito')),
   total       REAL NOT NULL DEFAULT 0,
-  saldo       REAL NOT NULL DEFAULT 0   -- lo que falta cobrar (0 si es al contado)
+  saldo       REAL NOT NULL DEFAULT 0,  -- lo que falta cobrar (0 si es al contado)
+  -- 1 = deuda que el cliente ya tenía antes de usar el sistema (sin detalle de productos).
+  --     Cuenta para cobranza y saldos, pero NO como venta del día ni del mes.
+  saldo_inicial INTEGER NOT NULL DEFAULT 0
 );
 
 CREATE TABLE IF NOT EXISTS venta_detalle (

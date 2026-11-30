@@ -43,6 +43,15 @@ export type LoteFila = {
   envasado: string | null; // ej. "16 paq. Alcohol 96° 1 litro"
 };
 
+export type SaldoInicialFila = {
+  id_venta: number;
+  fecha: string;
+  id_cliente: number;
+  cliente: string;
+  total: number;
+  saldo: number;
+};
+
 export type ResumenProduccion = {
   mes: string;
   lotes: LoteFila[];

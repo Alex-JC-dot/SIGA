@@ -9,7 +9,8 @@
     "lint": "eslint",
     "respaldo": "node scripts/respaldo.mjs",
     "reiniciar-datos": "node scripts/reiniciar-datos.mjs",
-    "optimizar-imagen": "node scripts/optimizar-imagen.mjs"
+    "optimizar-imagen": "node scripts/optimizar-imagen.mjs",
+    "base-limpia": "node --no-warnings scripts/base-limpia.mjs"
   },
   "dependencies": {
     "better-sqlite3": "^13.2.0",

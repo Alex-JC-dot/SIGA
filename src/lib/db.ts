@@ -5,7 +5,7 @@ import Database from "better-sqlite3";
 import fs from "node:fs";
 import path from "node:path";
 import { connection } from "next/server";
-import { SCHEMA_SQL } from "./schema";
+import { migrar, SCHEMA_SQL } from "./schema";
 import { cargarDatosDeEjemplo } from "./seed";
 
 export const RUTA_DB = path.join(process.cwd(), "data", "siga.db");
@@ -20,6 +20,7 @@ function abrir(): Database.Database {
   // Sin esto, si varios procesos abren la base vacía a la vez (por ejemplo durante
   // "npm run build"), cada uno cargaría los datos y quedarían repetidos.
   db.transaction(() => {
+    migrar(db);
     const { n } = db.prepare("SELECT COUNT(*) AS n FROM producto").get() as { n: number };
     if (n === 0) cargarDatosDeEjemplo(db);
   }).immediate();
