@@ -24,9 +24,40 @@ La primera vez se crea `data/siga.db` con **datos de ejemplo** de las tablas del
 | `npm run lint` | Revisar errores de código |
 | `npm run build` y `npm start` | Versión final, más rápida, para el equipo del local |
 
+## Instalar en la PC del local (una sola vez, sin terminal)
+
+La instalación la hace el equipo del proyecto en la semana 4 (cap. 7.6). La propietaria solo usa el acceso directo "SIGA" del escritorio. Requisitos: Windows 10 de 64 bits e internet (solo la primera vez).
+
+1. **Instalar Node.js**
+   - Entrar a [nodejs.org](https://nodejs.org) y descargar la versión **LTS** para Windows (archivo `.msi`).
+   - Abrir el archivo y seguir el asistente: **Siguiente → Siguiente → … → Finalizar**.
+   - La casilla *"Tools for native modules"* se puede dejar **sin marcar**.
+2. **Copiar el sistema a la PC**
+   - Desde GitHub: botón verde **Code → Download ZIP**, y descomprimirlo; o copiar la carpeta `siga` desde una memoria USB.
+   - Dejarlo en una carpeta fija, por ejemplo `C:\SIGA` (no en Descargas ni en el escritorio).
+3. **Crear los accesos directos**: doble clic en **`Crear acceso directo.bat`**. Aparecen en el escritorio "SIGA" y "Respaldar SIGA en USB".
+4. **Primer inicio**: doble clic en **"SIGA"**. La primera vez tarda unos minutos porque instala y prepara el sistema solo (necesita internet). Las siguientes veces abre en segundos.
+5. **Dejarlo listo para datos reales**: seguir los pasos de [Empezar a usarlo con datos reales](#empezar-a-usarlo-con-datos-reales-implantación-cap-76) (base limpia, precios, clientes, deudas anteriores e inventario inicial).
+
+Si Windows muestra *"Windows protegió su PC"* al abrir un `.bat`: **Más información → Ejecutar de todas formas** (pasa con archivos descargados de internet; solo la primera vez).
+
+## Uso diario en el equipo del local (doble clic, sin comandos)
+
+| Archivo | Para qué |
+|---|---|
+| `Crear acceso directo.bat` | **Una sola vez**: pone en el escritorio "SIGA" y "Respaldar SIGA en USB" con el ícono de la gota |
+| `Iniciar SIGA.bat` (o "SIGA" en el escritorio) | Abre el sistema como ventana. La primera vez instala lo necesario; si el código cambió (después de `git pull`), vuelve a compilar solo. Si ya está abierto, solo muestra la ventana |
+| `Cerrar SIGA.bat` | Apaga el sistema. Los datos ya están guardados: cada registro se guarda al momento |
+| `Preparar base limpia.bat` | **Una sola vez, al instalar**: borra los datos de ejemplo y deja solo las 5 presentaciones. Pide escribir **SI**, cierra SIGA si está abierto y guarda antes un respaldo en `respaldos` |
+| `Respaldar en USB.bat` (o el acceso del escritorio) | **Cada semana**: copia la base de datos a la memoria USB, en la carpeta `SIGA-respaldos`. Se puede hacer con el sistema abierto |
+
+Requisito: **Node.js 20 o superior** instalado ([nodejs.org](https://nodejs.org)). El sistema se abre con Microsoft Edge (viene con Windows 10); si no está, con Chrome o el navegador por defecto.
+
+Para recuperar un respaldo: cerrar SIGA y copiar el archivo de la USB a `data\siga.db`.
+
 ## Empezar a usarlo con datos reales (implantación, cap. 7.6)
 
-1. Cerrar el sistema y ejecutar `npm run base-limpia -- --confirmar`.
+1. Doble clic en **`Preparar base limpia.bat`** y escribir **SI** (o, desde la terminal, `npm run base-limpia -- --confirmar`).
 2. Abrir el sistema y, en **Inventario → Catálogo**, revisar los precios vigentes.
 3. En **Clientes y proveedores**, cargar los clientes y proveedores.
 4. En **Clientes y proveedores → Deudas anteriores al sistema**, cargar lo que cada cliente ya debía (con la fecha en que se originó la deuda). Aparece en Cuentas por cobrar, pero no cuenta como venta del día ni del mes.

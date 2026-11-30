@@ -1,0 +1,4 @@
+# Los .bat y .ps1 se guardan tal cual (con fin de linea de Windows, CRLF):
+# cmd.exe falla con algunos comandos si el archivo tiene fin de linea LF.
+*.bat -text
+*.ps1 -text
