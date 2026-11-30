@@ -8,11 +8,13 @@
     "start": "next start -p 3001",
     "lint": "eslint",
     "respaldo": "node scripts/respaldo.mjs",
-    "reiniciar-datos": "node scripts/reiniciar-datos.mjs"
+    "reiniciar-datos": "node scripts/reiniciar-datos.mjs",
+    "optimizar-imagen": "node scripts/optimizar-imagen.mjs"
   },
   "dependencies": {
     "better-sqlite3": "^13.2.0",
     "exceljs": "^4.4.0",
+    "lucide-react": "^1.84.0",
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0"

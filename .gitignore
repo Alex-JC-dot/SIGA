@@ -43,3 +43,6 @@ next-env.d.ts
 # base de datos local y respaldos (no se suben a GitHub)
 /data/
 /respaldos/
+
+# referencias de diseño (videos e imágenes de ideas); el sistema usa public/fondos/
+/images/

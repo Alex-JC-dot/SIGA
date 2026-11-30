@@ -527,7 +527,7 @@ export default function PaginaCierre() {
 
           <div
             style={{
-              background: "#f8fafc",
+              background: "rgba(6, 20, 46, 0.55)",
               border: "1px solid var(--borde)",
               borderRadius: 6,
               padding: 16,
@@ -577,7 +577,7 @@ export default function PaginaCierre() {
                     infoDif.tono === "verde"
                       ? "var(--verde)"
                       : infoDif.tono === "amarillo"
-                        ? "#8a6800"
+                        ? "#f2c46d"
                         : "var(--rojo)",
                 }}
               >

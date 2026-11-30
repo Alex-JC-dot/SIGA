@@ -310,7 +310,7 @@ export default function PaginaCobros() {
                 padding: "9px 14px",
                 border: "1px solid var(--azul)",
                 borderRadius: 4,
-                background: "#fff",
+                background: "transparent",
                 color: "var(--azul)",
                 font: "inherit",
                 fontWeight: 600,

@@ -31,10 +31,10 @@ src/
 ├── app/
 │   ├── page.tsx                  Tablero (Figura 5)                    ✅ juntos
 │   ├── clientes-proveedores/     EJEMPLO COMPLETO para copiar          ✅
-│   ├── compras/                  Compras de alcohol                    ⏳ Alex
-│   ├── produccion/               Producción y envasado (lotes)         ⏳ Alex
-│   ├── costos/                   Costos y márgenes                     ⏳ Alex
-│   ├── gastos/                   Gastos negocio / hogar                ⏳ Alex
+│   ├── compras/                  Compras de alcohol                    ✅ Alex
+│   ├── produccion/               Producción y envasado (lotes)         ✅ Alex
+│   ├── costos/                   Costos y márgenes                     ✅ Alex
+│   ├── gastos/                   Gastos negocio / hogar                ✅ Alex
 │   ├── ventas/                   Ventas y despachos                    ✅ Moises
 │   ├── cobros/                   Cuentas por cobrar                    ✅ Moises
 │   ├── inventario/               Inventario                            ✅ Moises
@@ -46,6 +46,9 @@ src/
     ├── schema.ts                 Las 11 tablas (Figura 4)
     ├── db.ts                     Conexión a SQLite
     ├── inventario.ts             sumarInventario / restarInventario  ← COMPARTIDAS
+    ├── costos.ts                 Costo y margen por presentación (lo usan Costos y el Tablero)
+    ├── catalogos.ts              Categorías de gasto (negocio / hogar)
+    ├── validar.ts                Validaciones de fechas, números y respuestas de error
     ├── seed.ts                   Datos de ejemplo
     ├── tipos.ts                  Tipos de datos de la API
     ├── formato.ts                Bs, fechas, números

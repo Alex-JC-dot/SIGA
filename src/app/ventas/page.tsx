@@ -296,7 +296,7 @@ export default function PaginaVentas() {
                     return (
                       <tr
                         key={linea.id}
-                        style={sinStock ? { background: "#fbdcdc" } : undefined}
+                        style={sinStock ? { background: "rgba(229, 72, 77, 0.15)" } : undefined}
                       >
                         <td>
                           <select

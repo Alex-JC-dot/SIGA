@@ -299,7 +299,7 @@ export default function PaginaInventario() {
                         padding: "4px 10px",
                         border: "1px solid var(--borde)",
                         borderRadius: 4,
-                        background: "#fff",
+                        background: "transparent",
                         color: "var(--texto)",
                         font: "inherit",
                         fontSize: 13,
@@ -318,7 +318,7 @@ export default function PaginaInventario() {
                         padding: "4px 10px",
                         border: "1px solid var(--azul)",
                         borderRadius: 4,
-                        background: "#fff",
+                        background: "transparent",
                         color: "var(--azul)",
                         font: "inherit",
                         fontSize: 13,
@@ -369,7 +369,7 @@ export default function PaginaInventario() {
               <input
                 value={productoConteo ? String(productoConteo.saldo_paquetes) : "—"}
                 readOnly
-                style={{ background: "#eef1f6", color: "var(--texto-suave)" }}
+                style={{ background: "rgba(95, 180, 229, 0.07)", color: "var(--texto-suave)" }}
               />
             </label>
 
@@ -398,7 +398,7 @@ export default function PaginaInventario() {
                 }
                 readOnly
                 style={{
-                  background: "#eef1f6",
+                  background: "rgba(95, 180, 229, 0.07)",
                   fontWeight: 600,
                   color:
                     diferencia === null || diferencia === 0
@@ -532,7 +532,7 @@ export default function PaginaInventario() {
                         padding: "4px 10px",
                         border: "1px solid var(--borde)",
                         borderRadius: 4,
-                        background: "#fff",
+                        background: "transparent",
                         color: "var(--texto)",
                         font: "inherit",
                         fontSize: 13,
@@ -551,7 +551,7 @@ export default function PaginaInventario() {
                         padding: "4px 10px",
                         border: "1px solid var(--azul)",
                         borderRadius: 4,
-                        background: "#fff",
+                        background: "transparent",
                         color: "var(--azul)",
                         font: "inherit",
                         fontSize: 13,

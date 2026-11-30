@@ -1,7 +1,8 @@
 // GET /api/tablero — indicadores del mes para la pantalla principal.
+import { costosDelMes, mesActualSql } from "@/lib/costos";
 import { db, leerEnVivo } from "@/lib/db";
 import { alcoholDisponibleLitros, BIDONES_POR_DIA, CAPACIDAD_BIDONES_MES, LITROS_POR_BIDON } from "@/lib/inventario";
-import { mesActual } from "@/lib/formato";
+import { fechaCorta, mesActual } from "@/lib/formato";
 import type { InventarioFila, Movimiento, Tablero } from "@/lib/tipos";
 
 // Condición SQL para "este mes" sobre la columna fecha.
@@ -29,24 +30,8 @@ export async function GET() {
      WHERE strftime('%Y-%m', v.fecha) = strftime('%Y-%m', 'now', 'localtime')`
   );
 
-  // ---- Costo unitario (PROVISIONAL) ----
-  // Alcohol de los lotes del mes + gastos del negocio del mes, dividido entre
-  // paquetes equivalentes de 1 litro (12 L). El módulo "Costos y márgenes"
-  // debe reemplazar este cálculo por el costo desagregado por presentación.
-  const { alcohol } = uno<{ alcohol: number }>(
-    `SELECT COALESCE(SUM(l.litros_entrada * (c.precio_litro + c.flete / c.litros)), 0) AS alcohol
-     FROM lote_produccion l JOIN compra c ON c.id_compra = l.id_compra
-     WHERE l.estado = 'cerrado' AND strftime('%Y-%m', l.fecha) = strftime('%Y-%m', 'now', 'localtime')`
-  );
-  const { gastos } = uno<{ gastos: number }>(
-    `SELECT COALESCE(SUM(importe), 0) AS gastos FROM gasto WHERE destino = 'negocio' AND ${DEL_MES}`
-  );
-  const { litros } = uno<{ litros: number }>(
-    `SELECT COALESCE(SUM(e.litros_usados), 0) AS litros
-     FROM envasado e JOIN lote_produccion l ON l.id_lote = e.id_lote
-     WHERE strftime('%Y-%m', l.fecha) = strftime('%Y-%m', 'now', 'localtime')`
-  );
-  const paquetesEquivalentes = litros / 12;
+  // ---- Costo unitario: lo calcula el módulo de Costos (lib/costos.ts) ----
+  const costos = costosDelMes(mesActualSql());
 
   // ---- Por cobrar ----
   const porCobrar = uno<{ total: number; clientesVencidos: number }>(
@@ -92,8 +77,35 @@ export async function GET() {
           + (SELECT COUNT(*) FROM gasto WHERE ${DEL_MES}) AS registrosMes`
   );
 
+  // ---- Ventas diarias de los últimos 30 días (para el gráfico) ----
+  const porDia = new Map(
+    (
+      db
+        .prepare(
+          `SELECT fecha, SUM(total) AS total, COUNT(*) AS ventas FROM venta
+           WHERE fecha >= date('now', 'localtime', '-29 days') GROUP BY fecha`
+        )
+        .all() as { fecha: string; total: number; ventas: number }[]
+    ).map((f) => [f.fecha, f])
+  );
+  const dias = new Intl.DateTimeFormat("es-BO", { weekday: "short" });
+  const ventasDiarias: Tablero["ventasDiarias"] = [];
+  for (let i = 29; i >= 0; i--) {
+    const d = new Date();
+    d.setDate(d.getDate() - i);
+    const fecha = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    const fila = porDia.get(fecha);
+    ventasDiarias.push({
+      fecha,
+      etiqueta: `${dias.format(d).replace(".", "")} ${fechaCorta(fecha)}`,
+      total: fila?.total ?? 0,
+      ventas: fila?.ventas ?? 0,
+    });
+  }
+
   const respuesta: Tablero = {
     mes: mesActual(),
+    ventasDiarias,
     bidones: {
       procesados,
       capacidad: CAPACIDAD_BIDONES_MES,
@@ -101,8 +113,8 @@ export async function GET() {
     },
     ventas: { ...ventas, paquetes },
     costo: {
-      unitario: paquetesEquivalentes > 0 ? (alcohol + gastos) / paquetesEquivalentes : 0,
-      paquetesEquivalentes,
+      unitario: costos.costo_paquete_eq,
+      paquetesEquivalentes: costos.paquetes_equivalentes,
     },
     porCobrar,
     movimientos,

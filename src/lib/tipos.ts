@@ -28,17 +28,63 @@ export type CompraFila = {
   precio_litro: number;
   flete: number;
   total: number;
+  litros_restantes: number; // litros de esta compra que todavía no entraron a ningún lote
 };
 
 export type LoteFila = {
   id_lote: number;
   fecha: string;
   nro_bidon: string | null;
+  id_compra: number;
   litros_entrada: number;
   litros_merma: number;
   minutos_ciclo: number | null;
   estado: "abierto" | "cerrado";
   envasado: string | null; // ej. "16 paq. Alcohol 96° 1 litro"
+};
+
+export type ResumenProduccion = {
+  mes: string;
+  lotes: LoteFila[];
+  bidones_mes: number; // lotes cerrados en el mes
+  capacidad_mes: number;
+  merma_pct: number | null; // merma / litros que entraron, lotes cerrados del mes
+  minutos_promedio: number | null;
+  abiertos: number;
+  siguiente_bidon: string; // sugerencia para el próximo n.º de bidón
+};
+
+export type CostoProductoFila = {
+  id_producto: number;
+  nombre: string;
+  paquetes: number;
+  litros: number;
+  costo_alcohol: number;
+  costo_mano_obra: number;
+  costo_otros: number;
+  costo_total: number;
+  costo_paquete: number;
+  precio: number;
+  margen_paquete: number;
+  margen_pct: number;
+};
+
+export type CostoCategoriaFila = { categoria: string; total: number; reparto: string };
+
+export type ResumenCostos = {
+  mes: string;
+  costo_total: number;
+  alcohol: number;
+  gastos_negocio: number;
+  litros_envasados: number;
+  paquetes_equivalentes: number;
+  costo_paquete_eq: number;
+  costo_paquete_eq_informe: number;
+  diferencia_informe_pct: number | null;
+  merma_litros: number;
+  lotes: number;
+  productos: CostoProductoFila[];
+  categorias: CostoCategoriaFila[];
 };
 
 export type VentaFila = {
@@ -105,6 +151,7 @@ export type Tablero = {
   alcohol: { litros: number; dias: number };
   alertas: string[];
   registrosMes: number;
+  ventasDiarias: { fecha: string; etiqueta: string; total: number; ventas: number }[]; // últimos 30 días
 };
 
 export type VentaPendiente = {
