@@ -389,3 +389,160 @@ body {
   font-size: 14px;
   line-height: 1.7;
 }
+
+/* ---------- Pestañas y barras horizontales ---------- */
+
+.pestanas {
+  display: flex;
+  gap: 8px;
+  border-bottom: 1px solid var(--borde);
+  margin-bottom: 18px;
+}
+
+.pestana {
+  padding: 9px 16px;
+  border: 1px solid transparent;
+  border-bottom: none;
+  border-radius: 5px 5px 0 0;
+  background: transparent;
+  color: var(--texto-suave);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pestana:hover:not(:disabled) {
+  color: var(--azul);
+  background: #e9edf3;
+}
+
+.pestana.activa {
+  background: var(--panel);
+  color: var(--azul);
+  border-color: var(--borde);
+  margin-bottom: -1px;
+  padding-bottom: 10px;
+}
+
+.pestana:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.pestana-etiqueta {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 10px;
+  background: #eceff4;
+  color: var(--texto-suave);
+}
+
+.barra-h-fila {
+  display: grid;
+  grid-template-columns: 140px 1fr 110px;
+  align-items: center;
+  gap: 12px;
+  margin: 8px 0;
+  font-size: 14px;
+}
+
+.barra-h-pista {
+  height: 14px;
+  background: #e9edf3;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.barra-h-relleno {
+  height: 100%;
+  background: var(--azul);
+}
+
+.barra-h-relleno.dorado {
+  background: var(--dorado);
+}
+
+.barra-h-relleno.verde {
+  background: var(--verde);
+}
+
+.barra-h-relleno.rojo {
+  background: var(--rojo);
+}
+
+.aviso-desactualizado {
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  border-radius: 5px;
+  background: #fdf1c7;
+  border: 1px solid #e6c65c;
+  color: #6f5300;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.boton-secundario {
+  padding: 9px 14px;
+  border: 1px solid var(--azul);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--azul);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.boton-secundario:hover:not(:disabled) {
+  background: #eef1f6;
+}
+
+.boton-peligro {
+  padding: 9px 14px;
+  border: none;
+  border-radius: 4px;
+  background: var(--rojo);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.boton:disabled,
+.boton-secundario:disabled,
+.boton-peligro:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ---------- Impresión ---------- */
+
+@media print {
+  .menu,
+  .barra-estado,
+  .no-imprimir {
+    display: none !important;
+  }
+
+  .ventana {
+    display: block;
+    height: auto;
+  }
+
+  .contenido {
+    padding: 0;
+    overflow: visible;
+  }
+
+  body {
+    background: #fff;
+  }
+
+  .panel,
+  .tarjeta {
+    break-inside: avoid;
+  }
+}

@@ -77,6 +77,13 @@ export type GastoFila = {
   destino: "negocio" | "hogar";
 };
 
+export type CreditoCliente = {
+  id_cliente: number;
+  limite_credito: number;
+  saldo_actual: number;
+  disponible: number;
+};
+
 export type Movimiento = {
   fecha: string;
   tipo: "Venta" | "Producción" | "Compra" | "Cobro";
@@ -98,4 +105,294 @@ export type Tablero = {
   alcohol: { litros: number; dias: number };
   alertas: string[];
   registrosMes: number;
+};
+
+export type VentaPendiente = {
+  id_venta: number;
+  fecha: string;
+  total: number;
+  saldo: number;
+  dias: number;
+};
+
+export type MovimientoCuenta = {
+  fecha: string;
+  tipo: "Venta a crédito" | "Cobro";
+  referencia: string;
+  cargo: number;
+  abono: number;
+  saldo_acumulado: number;
+};
+
+export type AntiguedadCliente = {
+  id_cliente: number;
+  cliente: string;
+  tramo_0_30: number;
+  tramo_31_60: number;
+  tramo_mas_60: number;
+  total: number;
+};
+
+export type AjusteInventario = {
+  id_ajuste: number;
+  fecha: string;
+  id_producto: number;
+  producto: string;
+  saldo_sistema: number;
+  saldo_contado: number;
+  diferencia: number;
+  motivo: string | null;
+};
+
+export type TipoCierre = "dia" | "mes" | "anio";
+
+export type ArqueoCaja = {
+  b200: number;
+  b100: number;
+  b50: number;
+  b20: number;
+  b10: number;
+  m5: number;
+  m2: number;
+  m1: number;
+  m050: number;
+};
+
+export type ControlCuadre = {
+  texto: string;
+  cuadra: boolean;
+};
+
+export type CobroPorMedio = {
+  medio: string;
+  cantidad: number;
+  total: number;
+};
+
+export type CobroDiaFila = {
+  id_cobro: number;
+  fecha: string;
+  id_venta: number;
+  cliente: string;
+  medio: string;
+  importe: number;
+};
+
+export type ResumenDia = {
+  fecha: string;
+  ventas: {
+    total: number;
+    contado: number;
+    credito: number;
+    despachos: number;
+    paquetes: number;
+    ticket_promedio: number;
+  };
+  cobros: {
+    total: number;
+    por_medio: CobroPorMedio[];
+  };
+  gastos: {
+    negocio: number;
+    hogar: number;
+    total: number;
+  };
+  costo_estimado: number;
+  margen_bruto: number;
+  caja: {
+    fondo_inicial: number;
+    ventas_contado_efectivo: number;
+    ventas_contado_digital: number;
+    cobros_efectivo: number;
+    cobros_digitales: number;
+    entradas_efectivo: number;
+    salidas_efectivo: number;
+    efectivo_esperado: number;
+    efectivo_contado: number;
+    diferencia: number;
+    ingresos_digitales: number;
+  };
+  listas: {
+    ventas: VentaFila[];
+    cobros: CobroDiaFila[];
+    gastos: GastoFila[];
+  };
+  controles: ControlCuadre[];
+  notas: string[];
+  arqueo?: ArqueoCaja;
+};
+
+export type CierreGuardado = {
+  id_cierre: number;
+  tipo: TipoCierre;
+  periodo: string;
+  estado: "cerrado" | "reabierto";
+  version: number;
+  fecha_cierre: string;
+  fondo_inicial: number | null;
+  ventas_contado_digital: number | null;
+  efectivo_esperado: number | null;
+  efectivo_contado: number | null;
+  diferencia: number | null;
+  observacion: string | null;
+  motivo_reapertura: string | null;
+  resumen: ResumenDia;
+};
+
+export type RespuestaCierreDia = {
+  resumen: ResumenDia;
+  cierre: CierreGuardado | null;
+  desactualizado: boolean;
+};
+
+export type HistorialCierreFila = {
+  id_cierre: number;
+  tipo: TipoCierre;
+  periodo: string;
+  estado: "cerrado" | "reabierto";
+  version: number;
+  fecha_cierre: string;
+  ventas_total: number;
+  diferencia: number | null;
+};
+
+export type ProductoMesFila = {
+  id_producto: number;
+  nombre: string;
+  paquetes: number;
+  litros: number;
+  importe: number;
+  costo_estimado: number;
+  ganancia: number;
+  margen_pct: number;
+  participacion_pct: number;
+};
+
+export type ClienteMesFila = {
+  id_cliente: number;
+  nombre: string;
+  importe: number;
+  despachos: number;
+  paquetes: number;
+  ticket_promedio: number;
+  pct_credito: number;
+  saldo_cierre: number;
+  ultima_compra: string | null;
+  participacion_pct: number;
+  clasificacion_abc: "A" | "B" | "C";
+};
+
+export type ResumenMes = {
+  mes: string;
+  dias_del_mes: number;
+  resultado: {
+    ventas: number;
+    ventas_contado: number;
+    ventas_credito: number;
+    costo_estimado: number;
+    margen_bruto: number;
+    margen_bruto_pct: number;
+    gastos_negocio: number;
+    gastos_por_categoria: Array<{ categoria: string; total: number }>;
+    utilidad_operativa: number;
+    margen_operativo_pct: number;
+    gastos_hogar: number;
+    resultado_despues_hogar: number;
+  };
+  flujo_caja: {
+    ventas_contado: number;
+    cobros_mes: number;
+    ingresos_caja: number;
+    gastos_negocio: number;
+    gastos_hogar: number;
+    egresos_caja: number;
+    flujo_neto: number;
+  };
+  cobranza: {
+    cobrado_mes: number;
+    por_cobrar_cierre: number;
+    tramos: {
+      tramo_0_30: number;
+      tramo_31_60: number;
+      tramo_mas_60: number;
+    };
+    plazo_medio_cobro: number | null;
+  };
+  productos: ProductoMesFila[];
+  clientes: ClienteMesFila[];
+  concentracion_top3_pct: number;
+  clientes_inactivos: Array<{ id_cliente: number; nombre: string; total_mes_anterior: number }>;
+  ventas_por_dia: Array<{ fecha: string; despachos: number; paquetes: number; total: number }>;
+  ventas_por_semana: Array<{ semana: number; etiqueta: string; despachos: number; total: number }>;
+  mejor_dia: { fecha: string; total: number } | null;
+  promedio_dia_habil: number;
+  produccion: {
+    bidones_cerrados: number;
+    litros_entrada: number;
+    merma_litros: number;
+    merma_pct: number;
+    merma_modelo_pct: number;
+    minutos_promedio_ciclo: number;
+    utilizacion_capacidad_pct: number;
+    balance_productos: Array<{
+      id_producto: number;
+      nombre: string;
+      producidos: number;
+      vendidos: number;
+      balance: number;
+    }>;
+  };
+  inventario_foto: {
+    rotulo: string;
+    productos: Array<{
+      id_producto: number;
+      nombre: string;
+      saldo_paquetes: number;
+      valor_costo: number;
+    }>;
+    alcohol_litros: number;
+    alcohol_valor: number;
+    valor_total: number;
+  };
+  punto_equilibrio: {
+    gastos_negocio: number;
+    margen_bruto_pct: number;
+    punto_equilibrio: number | null;
+    cumplimiento_pct: number | null;
+  };
+  comparacion_anterior: {
+    mes_anterior: string;
+    hay_datos: boolean;
+    ventas_anterior: number;
+    variacion_ventas_pct: number | null;
+    margen_bruto_anterior: number;
+    variacion_margen_pct: number | null;
+    gastos_anterior: number;
+    variacion_gastos_pct: number | null;
+    utilidad_anterior: number;
+    variacion_utilidad_pct: number | null;
+  };
+  contraste_modelo: Array<{
+    indicador: string;
+    real: number;
+    modelo: number;
+    diferencia_abs: number;
+    diferencia_rel_pct: number | null;
+    unidad: "Bs" | "%" | "bidones";
+  }>;
+  gastos_detalle: GastoFila[];
+  controles: ControlCuadre[];
+  notas: string[];
+};
+
+export type CierreMesGuardado = Omit<CierreGuardado, "resumen"> & {
+  resumen: ResumenMes;
+};
+
+export type RespuestaCierreMes = {
+  resumen: ResumenMes;
+  cierre: CierreMesGuardado | null;
+  desactualizado: boolean;
+  diasSinCierre: string[];
+  esMesTerminado: boolean;
 };
