@@ -1,5 +1,4 @@
-// /api/clientes — MÓDULO DE EJEMPLO COMPLETO (GET + POST).
-// Úsenlo como modelo para sus propios módulos.
+// /api/clientes — catálogo de clientes (GET + POST).
 import { db, leerEnVivo } from "@/lib/db";
 import type { Cliente } from "@/lib/tipos";
 

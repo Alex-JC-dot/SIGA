@@ -1,4 +1,4 @@
-// /api/gastos — gastos con destino negocio/hogar (problema P3). RESPONSABLE: Alex
+// /api/gastos — gastos con destino negocio/hogar (problema P3)
 //
 //   GET    ?mes=YYYY-MM   gastos del mes (sin "mes": todos)
 //   POST                  { fecha, categoria, concepto?, importe, destino: 'negocio' | 'hogar' }

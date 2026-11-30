@@ -1,4 +1,4 @@
-// /api/cobros — cuentas por cobrar. RESPONSABLE: Moises
+// /api/cobros — cuentas por cobrar
 import { db, leerEnVivo } from "@/lib/db";
 import type { CuentaPorCobrar } from "@/lib/tipos";
 

@@ -1,6 +1,5 @@
 "use client";
-// MÓDULO DE EJEMPLO COMPLETO: formulario + lista, conectado a /api/clientes y /api/proveedores.
-// Copien este patrón para sus módulos.
+// Clientes, proveedores y deudas anteriores al sistema.
 import { useState, type FormEvent } from "react";
 import { Tabla } from "@/components/Tabla";
 import { bs, fechaCorta } from "@/lib/formato";

@@ -1,4 +1,4 @@
-// /api/produccion — lotes de producción (un lote = un bidón de 200 L). RESPONSABLE: Alex
+// /api/produccion — lotes de producción (un lote = un bidón de 200 L)
 //
 //   GET    ?mes=YYYY-MM   lotes del mes (+ los abiertos de cualquier fecha) e indicadores
 //   POST                  abrir lote:  { fecha, id_compra, nro_bidon?, litros_entrada? }

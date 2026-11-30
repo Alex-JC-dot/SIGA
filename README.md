@@ -1,32 +1,38 @@
 # SIGA 1.0 — Sistema de Gestión de Alcohol 96°
 
-Sistema de registro e inventario del emprendimiento "Alcohol 96 grados" (capítulo 7 del informe, Proyecto Final IND-210).
+Sistema de registro e inventario para el emprendimiento de envasado y distribución de alcohol etílico **"Alcohol 96 grados"** (Sucre). Funciona en una sola computadora con Windows, con la base de datos guardada en el mismo equipo: no necesita internet para el uso diario.
 
-**Tecnologías:** Next.js + React + TypeScript, con base de datos local SQLite (`data/siga.db`).
+![Tablero del mes](docs/capturas/tablero.webp)
 
-## Cómo arrancarlo
+## Qué hace
 
-```bash
-npm install        # solo la primera vez
-npm run dev        # abre http://localhost:3001
-```
-
-La primera vez se crea `data/siga.db` con **datos de ejemplo** de las tablas del informe.
-
-| Comando | Para qué |
+| Pantalla | Para qué sirve |
 |---|---|
-| `npm run dev` | Trabajar en el sistema (se recarga solo al guardar) |
-| `npm run reiniciar-datos` | Borrar la base y volver a los datos de ejemplo (cerrar el sistema antes) |
-| `npm run base-limpia -- --confirmar` | **Base para el uso real**: vacía, solo con las 5 presentaciones y sus precios. Guarda antes un respaldo en `respaldos/` |
-| `npm run respaldo` | Copia de seguridad en `respaldos/` |
-| `npm run respaldo -- E:\SIGA` | Copia de seguridad en la memoria USB |
-| `npm run optimizar-imagen -- <entrada> <salida.webp>` | Convertir una imagen de fondo a WebP liviana |
-| `npm run lint` | Revisar errores de código |
-| `npm run build` y `npm start` | Versión final, más rápida, para el equipo del local |
+| **Tablero** | Resumen del mes: bidones procesados frente a la capacidad, ventas, costo unitario, saldo por cobrar, ventas diarias, inventario y alertas |
+| **Compras de alcohol** | Registro de compras a granel (bidones, precio por litro y flete) y litros disponibles de cada compra |
+| **Producción y envasado** | Abrir un lote al posicionar un bidón y cerrarlo con lo envasado, la merma y el tiempo; los paquetes entran solos al inventario |
+| **Ventas y despachos** | Ventas al contado o a crédito por cliente y presentación, con control de stock y de límite de crédito |
+| **Inventario** | Saldo por presentación, stock mínimo, conteo físico con ajustes y precios vigentes |
+| **Cuentas por cobrar** | Cobros, estado de cuenta por cliente y antigüedad de saldos |
+| **Cierre de caja** | Cierre del día con arqueo de billetes y monedas, y vista mensual con resultado, flujo de caja y producción; exporta a Excel e imprime |
+| **Costos y márgenes** | Costo y margen por presentación; avisa si una presentación se vende por debajo de su costo |
+| **Gastos** | Gastos del mes separados entre **negocio** y **hogar** |
+| **Clientes y proveedores** | Catálogos y carga de deudas anteriores al sistema |
+
+<table>
+  <tr>
+    <td><img src="docs/capturas/produccion_envasado.webp" alt="Producción y envasado"></td>
+    <td><img src="docs/capturas/cierre_de_caja.webp" alt="Cierre de caja"></td>
+  </tr>
+  <tr>
+    <td align="center">Producción y envasado</td>
+    <td align="center">Cierre de caja</td>
+  </tr>
+</table>
 
 ## Instalar en la PC del local (una sola vez, sin terminal)
 
-La instalación la hace el equipo del proyecto en la semana 4 (cap. 7.6). La propietaria solo usa el acceso directo "SIGA" del escritorio. Requisitos: Windows 10 de 64 bits e internet (solo la primera vez).
+Requisitos: Windows 10 de 64 bits e internet (solo durante la instalación).
 
 1. **Instalar Node.js**
    - Entrar a [nodejs.org](https://nodejs.org) y descargar la versión **LTS** para Windows (archivo `.msi`).
@@ -36,83 +42,88 @@ La instalación la hace el equipo del proyecto en la semana 4 (cap. 7.6). La pro
    - Desde GitHub: botón verde **Code → Download ZIP**, y descomprimirlo; o copiar la carpeta `siga` desde una memoria USB.
    - Dejarlo en una carpeta fija, por ejemplo `C:\SIGA` (no en Descargas ni en el escritorio).
 3. **Crear los accesos directos**: doble clic en **`Crear acceso directo.bat`**. Aparecen en el escritorio "SIGA" y "Respaldar SIGA en USB".
-4. **Primer inicio**: doble clic en **"SIGA"**. La primera vez tarda unos minutos porque instala y prepara el sistema solo (necesita internet). Las siguientes veces abre en segundos.
-5. **Dejarlo listo para datos reales**: seguir los pasos de [Empezar a usarlo con datos reales](#empezar-a-usarlo-con-datos-reales-implantación-cap-76) (base limpia, precios, clientes, deudas anteriores e inventario inicial).
+4. **Primer inicio**: doble clic en **"SIGA"**. La primera vez tarda unos minutos porque instala y prepara el sistema solo. Las siguientes veces abre en segundos.
+5. **Dejarlo listo para datos reales**: seguir los pasos de [Empezar con datos reales](#empezar-con-datos-reales).
 
 Si Windows muestra *"Windows protegió su PC"* al abrir un `.bat`: **Más información → Ejecutar de todas formas** (pasa con archivos descargados de internet; solo la primera vez).
 
-## Uso diario en el equipo del local (doble clic, sin comandos)
+## Uso diario (doble clic, sin comandos)
 
 | Archivo | Para qué |
 |---|---|
-| `Crear acceso directo.bat` | **Una sola vez**: pone en el escritorio "SIGA" y "Respaldar SIGA en USB" con el ícono de la gota |
-| `Iniciar SIGA.bat` (o "SIGA" en el escritorio) | Abre el sistema como ventana. La primera vez instala lo necesario; si el código cambió (después de `git pull`), vuelve a compilar solo. Si ya está abierto, solo muestra la ventana |
+| **"SIGA"** en el escritorio (`Iniciar SIGA.bat`) | Abre el sistema como ventana. Si ya está abierto, solo la muestra. Si el sistema se actualizó, se prepara solo |
 | `Cerrar SIGA.bat` | Apaga el sistema. Los datos ya están guardados: cada registro se guarda al momento |
-| `Preparar base limpia.bat` | **Una sola vez, al instalar**: borra los datos de ejemplo y deja solo las 5 presentaciones. Pide escribir **SI**, cierra SIGA si está abierto y guarda antes un respaldo en `respaldos` |
-| `Respaldar en USB.bat` (o el acceso del escritorio) | **Cada semana**: copia la base de datos a la memoria USB, en la carpeta `SIGA-respaldos`. Se puede hacer con el sistema abierto |
+| **"Respaldar SIGA en USB"** en el escritorio (`Respaldar en USB.bat`) | **Cada semana**: copia la base de datos a la memoria USB, en la carpeta `SIGA-respaldos`. Se puede hacer con el sistema abierto |
+| `Crear acceso directo.bat` | **Una sola vez**: crea los accesos del escritorio con el ícono de la gota |
+| `Preparar base limpia.bat` | **Una sola vez, al instalar**: borra los datos de ejemplo y deja solo las 5 presentaciones. Pide escribir **SI**, cierra SIGA si está abierto y guarda antes un respaldo |
 
-Requisito: **Node.js 20 o superior** instalado ([nodejs.org](https://nodejs.org)). El sistema se abre con Microsoft Edge (viene con Windows 10); si no está, con Chrome o el navegador por defecto.
+El sistema se abre con Microsoft Edge (viene con Windows 10); si no está, con Chrome o el navegador por defecto.
 
-Para recuperar un respaldo: cerrar SIGA y copiar el archivo de la USB a `data\siga.db`.
+**Recuperar un respaldo:** cerrar SIGA y copiar el archivo de la memoria USB a `data\siga.db`.
 
-## Empezar a usarlo con datos reales (implantación, cap. 7.6)
+## Empezar con datos reales
 
-1. Doble clic en **`Preparar base limpia.bat`** y escribir **SI** (o, desde la terminal, `npm run base-limpia -- --confirmar`).
-2. Abrir el sistema y, en **Inventario → Catálogo**, revisar los precios vigentes.
+1. Doble clic en **`Preparar base limpia.bat`** y escribir **SI**.
+2. Abrir SIGA y, en **Inventario → Catálogo**, revisar los precios vigentes.
 3. En **Clientes y proveedores**, cargar los clientes y proveedores.
-4. En **Clientes y proveedores → Deudas anteriores al sistema**, cargar lo que cada cliente ya debía (con la fecha en que se originó la deuda). Aparece en Cuentas por cobrar, pero no cuenta como venta del día ni del mes.
+4. En **Clientes y proveedores → Deudas anteriores al sistema**, cargar lo que cada cliente ya debía, con la fecha en que se originó la deuda. Aparece en Cuentas por cobrar, pero no cuenta como venta del día ni del mes.
 5. En **Inventario → Conteo físico**, cargar los paquetes que hay en el local.
 6. Registrar la primera **compra de alcohol** (lo que hay en bidones) y empezar a operar.
 
-## Estructura
+---
+
+## Información técnica
+
+**Tecnologías:** Next.js 16 + React 19 + TypeScript, base de datos SQLite local (`data/siga.db`), efecto de agua con WebGL.
+
+### Comandos
+
+```bash
+npm install        # dependencias (la primera vez)
+npm run dev        # modo desarrollo en http://localhost:3001
+```
+
+| Comando | Para qué |
+|---|---|
+| `npm run dev` | Modo desarrollo (se recarga al guardar) |
+| `npm run build` y `npm start` | Versión final, más rápida |
+| `npm run reiniciar-datos` | Borrar la base y volver a los datos de ejemplo (con el sistema cerrado) |
+| `npm run base-limpia -- --confirmar` | Base vacía con solo las 5 presentaciones (respalda antes) |
+| `npm run respaldo` | Copia de seguridad en `respaldos/` (o `npm run respaldo -- E:\carpeta`) |
+| `npm run optimizar-imagen -- <entrada> <salida.webp>` | Convertir una imagen a WebP liviana |
+| `npm run lint` | Revisar el código |
+
+Se usa el puerto **3001**. La primera vez que se abre, la base se crea con **datos de ejemplo**.
+
+### Estructura
 
 ```
 src/
 ├── app/
-│   ├── page.tsx                  Tablero (Figura 5)                    ✅ juntos
-│   ├── clientes-proveedores/     EJEMPLO COMPLETO para copiar          ✅
-│   ├── compras/                  Compras de alcohol                    ✅ Alex
-│   ├── produccion/               Producción y envasado (lotes)         ✅ Alex
-│   ├── costos/                   Costos y márgenes                     ✅ Alex
-│   ├── gastos/                   Gastos negocio / hogar                ✅ Alex
-│   ├── ventas/                   Ventas y despachos                    ✅ Moises
-│   ├── cobros/                   Cuentas por cobrar                    ✅ Moises
-│   ├── inventario/               Inventario                            ✅ Moises
-│   ├── cierre/                   cierre de caja                        ✅ Moises
-│   ├── (reportes)                Cubierto por Cierre de caja → pestaña Mes  ✅
-│   └── api/<módulo>/route.ts     Servidor de cada módulo (GET listo, POST por hacer)
-├── components/                   Menú, Tabla, Estado, Indicador, Agua (olas, gota), AguaOndas, Preloader
+│   ├── page.tsx                  Tablero
+│   ├── compras/                  Compras de alcohol
+│   ├── produccion/               Producción y envasado (lotes)
+│   ├── ventas/                   Ventas y despachos
+│   ├── inventario/               Inventario
+│   ├── cobros/                   Cuentas por cobrar
+│   ├── cierre/                   Cierre de caja (día y mes)
+│   ├── costos/                   Costos y márgenes
+│   ├── gastos/                   Gastos negocio / hogar
+│   ├── clientes-proveedores/     Clientes, proveedores y deudas anteriores
+│   └── api/<módulo>/route.ts     Servidor de cada módulo
+├── components/                   Menú, tablas, indicadores, elementos de agua, pantalla de entrada
 └── lib/
-    ├── schema.ts                 Las 11 tablas (Figura 4)
-    ├── db.ts                     Conexión a SQLite
-    ├── inventario.ts             sumarInventario / restarInventario  ← COMPARTIDAS
-    ├── costos.ts                 Costo y margen por presentación (lo usan Costos y el Tablero)
-    ├── catalogos.ts              Categorías de gasto (negocio / hogar)
-    ├── validar.ts                Validaciones de fechas, números y respuestas de error
-    ├── seed.ts                   Datos de ejemplo
-    ├── tipos.ts                  Tipos de datos de la API
-    ├── formato.ts                Bs, fechas, números
-    └── useDatos.ts               Hook para leer /api/... y función enviar()
+    ├── schema.ts                 Las 13 tablas de la base de datos
+    ├── db.ts                     Conexión a SQLite y migraciones
+    ├── inventario.ts             Movimientos de inventario (producción suma, ventas restan)
+    ├── costos.ts                 Costo y margen por presentación
+    ├── cierre.ts                 Cálculos del cierre de caja
+    ├── catalogos.ts              Categorías de gasto
+    ├── validar.ts                Validaciones
+    ├── seed.ts                   Datos de ejemplo y catálogo inicial
+    ├── tipos.ts                  Tipos de datos
+    └── formato.ts                Formato de bolivianos, fechas y números
+scripts/                          Respaldo, base limpia, reinicio de datos, optimizar imágenes
+instalacion/                      Ícono del acceso directo
+docs/capturas/                    Capturas de pantalla
 ```
-
-Cada página muestra un recuadro **"Módulo en construcción"** con lo que falta. Bórrenlo cuando terminen el módulo.
-
-## Cómo hacer un módulo (patrón)
-
-Copien `clientes-proveedores/page.tsx` y `api/clientes/route.ts`.
-
-1. **API** (`src/app/api/<módulo>/route.ts`):
-   - `GET`: empieza con `await leerEnVivo()` y luego hace el `SELECT`.
-   - `POST`: lee `await request.json()`, valida, hace el `INSERT` y responde con `Response.json(...)`.
-2. **Pantalla** (`src/app/<módulo>/page.tsx`):
-   - Lleva `"use client"` arriba.
-   - Lee los datos con `useDatos<Tipo[]>("/api/<módulo>")`.
-   - Guarda con `await enviar("/api/<módulo>", datos)` y luego `recargar()`.
-3. Si guardan en varias tablas a la vez (venta + detalle + inventario), usen `db.transaction(() => { ... })()`.
-
-## Reglas para trabajar en pareja
-
-- Cada uno toca **solo sus carpetas**.
-- Los archivos compartidos (`lib/schema.ts`, `lib/inventario.ts`, `lib/tipos.ts`, `globals.css`) se cambian **avisando al otro**.
-- **Producción** llama a `sumarInventario` al cerrar un lote. **Ventas** llama a `restarInventario` al registrar una venta.
-- Si cambian `schema.ts`, ejecuten `npm run reiniciar-datos` para recrear la base.

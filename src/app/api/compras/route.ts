@@ -1,4 +1,4 @@
-// /api/compras — compras de alcohol a granel. RESPONSABLE: Alex
+// /api/compras — compras de alcohol a granel
 import { db, leerEnVivo } from "@/lib/db";
 import { LITROS_POR_BIDON } from "@/lib/inventario";
 import type { CompraFila } from "@/lib/tipos";

@@ -1,5 +1,5 @@
 "use client";
-// Gastos — RESPONSABLE: Alex
+// Gastos
 // El destino (negocio / hogar) es obligatorio: separa ambas economías (problema P3 del informe).
 import { useState, type FormEvent } from "react";
 import { Briefcase, House, Receipt } from "lucide-react";

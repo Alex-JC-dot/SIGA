@@ -1,5 +1,5 @@
 "use client";
-// Compras de alcohol — RESPONSABLE: Alex
+// Compras de alcohol
 import { useState, type FormEvent } from "react";
 import { Banknote, Droplet, Truck } from "lucide-react";
 import { Indicador } from "@/components/Indicador";

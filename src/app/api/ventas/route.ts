@@ -1,4 +1,4 @@
-// /api/ventas — RESPONSABLE: Moises
+// /api/ventas
 import { db, leerEnVivo } from "@/lib/db";
 import { restarInventario } from "@/lib/inventario";
 import type { VentaFila } from "@/lib/tipos";

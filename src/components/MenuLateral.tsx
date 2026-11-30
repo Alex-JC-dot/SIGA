@@ -20,7 +20,7 @@ import { Burbujas, LogoGota, Olas } from "./Agua";
 type Opcion = { href: string; icono: LucideIcon; texto: string };
 
 // Menú de la Figura 5, agrupado por secciones. Se agregaron "Gastos" (destino negocio/hogar)
-// y "Cierre de caja" (módulo de Moises).
+// y "Cierre de caja".
 const GRUPOS: { titulo?: string; opciones: Opcion[] }[] = [
   { opciones: [{ href: "/", icono: LayoutDashboard, texto: "Tablero" }] },
   {

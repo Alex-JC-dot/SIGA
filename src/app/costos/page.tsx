@@ -1,5 +1,5 @@
 "use client";
-// Costos y márgenes — RESPONSABLE: Alex
+// Costos y márgenes
 // No tiene formulario: calcula todo con compras, producción y gastos del mes (ver src/lib/costos.ts).
 import { Calculator, Droplet, Factory, Scale, TriangleAlert } from "lucide-react";
 import { BarraHorizontal } from "@/components/BarraHorizontal";

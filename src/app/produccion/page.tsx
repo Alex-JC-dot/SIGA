@@ -1,5 +1,5 @@
 "use client";
-// Producción y envasado — RESPONSABLE: Alex
+// Producción y envasado
 // Un lote = un bidón de 200 L: se ABRE al posicionarlo en la línea y se CIERRA al terminar de envasar.
 import { useRef, useState, type FormEvent } from "react";
 import { Clock, Droplets, Factory, PackageOpen } from "lucide-react";

@@ -1,4 +1,4 @@
-// /api/costos?mes=YYYY-MM — costo unitario y margen por presentación. RESPONSABLE: Alex
+// /api/costos?mes=YYYY-MM — costo unitario y margen por presentación
 // No tiene formulario: todo sale de compras, producción y gastos (ver lib/costos.ts).
 import { costosDelMes, mesActualSql } from "@/lib/costos";
 import { leerEnVivo } from "@/lib/db";

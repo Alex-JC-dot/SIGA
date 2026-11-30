@@ -1,5 +1,5 @@
 "use client";
-// Inventario — RESPONSABLE: Moises
+// Inventario
 import { useEffect, useState, type FormEvent } from "react";
 import { Estado, Tabla } from "@/components/Tabla";
 import { bs, fechaCorta, hoy, importe, numero } from "@/lib/formato";

@@ -1,5 +1,5 @@
 "use client";
-// Cuentas por cobrar — RESPONSABLE: Moises
+// Cuentas por cobrar
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { Estado, Tabla } from "@/components/Tabla";
 import { bs, fechaCorta, hoy, importe } from "@/lib/formato";

@@ -1,4 +1,4 @@
-// /api/inventario — RESPONSABLE: Moises
+// /api/inventario
 import { db, leerEnVivo } from "@/lib/db";
 import { alcoholDisponibleLitros } from "@/lib/inventario";
 import type { InventarioFila } from "@/lib/tipos";
