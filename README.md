@@ -35,9 +35,10 @@ src/
 │   ├── produccion/               Producción y envasado (lotes)         ⏳ Alex
 │   ├── costos/                   Costos y márgenes                     ⏳ Alex
 │   ├── gastos/                   Gastos negocio / hogar                ⏳ Alex
-│   ├── ventas/                   Ventas y despachos                    ⏳ Moises
-│   ├── cobros/                   Cuentas por cobrar                    ⏳ Moises
-│   ├── inventario/               Inventario                            ⏳ Moises
+│   ├── ventas/                   Ventas y despachos                    ✅ Moises
+│   ├── cobros/                   Cuentas por cobrar                    ✅ Moises
+│   ├── inventario/               Inventario                            ✅ Moises
+│   ├── cierre/                   cierre de caja                        ✅ Moises
 │   ├── reportes/                 Reportes del mes                      ⏳ ambos, al final
 │   └── api/<módulo>/route.ts     Servidor de cada módulo (GET listo, POST por hacer)
 ├── components/                   Menú, Tabla, Estado, Pendiente
