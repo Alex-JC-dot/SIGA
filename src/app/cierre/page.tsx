@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { BarraHorizontal } from "@/components/BarraHorizontal";
 import { Pestanas } from "@/components/Pestanas";
 import { Estado, Tabla } from "@/components/Tabla";
+import { VistaAnual } from "./VistaAnual";
 import { VistaMensual } from "./VistaMensual";
 import { bs, fechaCorta, hoy, importe, numero } from "@/lib/formato";
 import type {
@@ -274,12 +275,14 @@ export default function PaginaCierre() {
         items={[
           { id: "dia", titulo: "Día" },
           { id: "mes", titulo: "Mes" },
-          { id: "anio", titulo: "Año", deshabilitada: true, etiqueta: "Próximamente" },
+          { id: "anio", titulo: "Año" },
         ]}
       />
 
       {pestana === "mes" ? (
         <VistaMensual />
+      ) : pestana === "anio" ? (
+        <VistaAnual />
       ) : (
         <>
 

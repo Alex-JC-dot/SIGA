@@ -1,11 +1,14 @@
 // /api/cierre/exportar?tipo=dia|mes&periodo=... — descarga archivo .xlsx del cierre.
 import {
+  esAnioValido,
   esFechaValida,
   esMesValido,
+  generarExcelAnio,
   generarExcelDia,
   generarExcelMes,
   hoyLocal,
   mesActualLocal,
+  resumenAnio,
   resumenDia,
   resumenMes,
 } from "@/lib/cierre";
@@ -52,6 +55,22 @@ export async function GET(request: Request) {
         "Content-Type":
           "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
         "Content-Disposition": `attachment; filename="siga-cierre-mensual-${periodo}.xlsx"`,
+        "Cache-Control": "no-store",
+      },
+    });
+  }
+
+  if (tipo === "anio") {
+    const periodo = (url.searchParams.get("periodo") ?? "").trim() || hoyLocal().slice(0, 4);
+    if (!esAnioValido(periodo)) {
+      return Response.json({ error: "El año debe tener formato AAAA" }, { status: 400 });
+    }
+    const buffer = await generarExcelAnio({ resumen: resumenAnio(periodo), generadoEn: hoyLocal() });
+    return new Response(new Uint8Array(buffer), {
+      status: 200,
+      headers: {
+        "Content-Type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "Content-Disposition": `attachment; filename="siga-resumen-anual-${periodo}.xlsx"`,
         "Cache-Control": "no-store",
       },
     });

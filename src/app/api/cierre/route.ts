@@ -2,11 +2,13 @@
 import {
   ARQUEO_VACIO,
   diasSinCierreEnMes,
+  esAnioValido,
   esFechaValida,
   esMesValido,
   hoyLocal,
   mesActualLocal,
   redondear,
+  resumenAnio,
   resumenDia,
   resumenMes,
 } from "@/lib/cierre";
@@ -89,6 +91,15 @@ export async function GET(request: Request) {
       esMesTerminado,
     };
     return Response.json(respuesta);
+  }
+
+  if (tipo === "anio") {
+    const periodo = (url.searchParams.get("periodo") ?? "").trim() || hoyLocal().slice(0, 4);
+    if (!esAnioValido(periodo)) {
+      return Response.json({ error: "El año debe tener formato AAAA" }, { status: 400 });
+    }
+    // El año no se "cierra": es la suma de los meses (cada mes se cierra por separado)
+    return Response.json({ resumen: resumenAnio(periodo) });
   }
 
   if (tipo !== "dia") {

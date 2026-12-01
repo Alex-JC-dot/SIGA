@@ -1707,3 +1707,32 @@ body {
   color: var(--texto-suave);
   margin: -4px 0 12px;
 }
+
+/* Resumen anual: gráfico de ventas por mes */
+.grafico-anual {
+  position: relative;
+}
+
+.grafico-anual svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.barra-mes {
+  fill: var(--celeste);
+  opacity: 0.85;
+  transition: opacity 0.15s;
+}
+
+.barra-mes.activa {
+  opacity: 1;
+}
+
+.grafico-eje.futuro {
+  opacity: 0.4;
+}
+
+.texto-rojo {
+  color: var(--rojo);
+}

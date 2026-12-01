@@ -16,6 +16,8 @@ import type {
   Producto,
   ProductoMesFila,
   ResumenDia,
+  MesDelAnio,
+  ResumenAnio,
   ResumenMes,
   VentaFila,
 } from "./tipos";
@@ -1592,6 +1594,246 @@ export async function generarExcelMes(params: {
     hNot.addRow(["Nota automática", n]);
   }
   aplicarEstiloHoja(hNot, 1, 2, hNot.rowCount);
+
+  const buf = await wb.xlsx.writeBuffer();
+  return Buffer.from(buf);
+}
+
+// =====================================================================
+// Resumen anual: suma de los 12 meses con el MISMO cálculo del cierre mensual
+// (resumenMesBase), así los totales del año coinciden con los de cada mes.
+// No se "cierra": los meses ya se cierran uno por uno; esto es un resumen.
+// =====================================================================
+
+const MESES_CORTOS = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+
+export function esAnioValido(anio: string): boolean {
+  return /^\d{4}$/.test(anio) && Number(anio) >= 2000 && Number(anio) <= 2100;
+}
+
+function aniosConDatos(): string[] {
+  const filas = db
+    .prepare(
+      `SELECT DISTINCT strftime('%Y', fecha) AS anio FROM (
+         SELECT fecha FROM venta WHERE saldo_inicial = 0
+         UNION ALL SELECT fecha FROM gasto
+         UNION ALL SELECT fecha FROM lote_produccion
+         UNION ALL SELECT fecha FROM compra
+       )`
+    )
+    .all() as { anio: string }[];
+  const anios = new Set(filas.map((f) => f.anio));
+  anios.add(hoyLocal().slice(0, 4));
+  return [...anios].sort().reverse();
+}
+
+function mesDelAnio(mes: string, mesActual: string): MesDelAnio {
+  const base = resumenMesBase(mes);
+  const { hogar } = db
+    .prepare(
+      `SELECT COALESCE(SUM(importe), 0) AS hogar FROM gasto
+       WHERE destino = 'hogar' AND strftime('%Y-%m', fecha) = ?`
+    )
+    .get(mes) as { hogar: number };
+  const { cobros } = db
+    .prepare("SELECT COALESCE(SUM(importe), 0) AS cobros FROM cobro WHERE strftime('%Y-%m', fecha) = ?")
+    .get(mes) as { cobros: number };
+  const prod = db
+    .prepare(
+      `SELECT COUNT(*) AS bidones, COALESCE(SUM(litros_entrada), 0) AS entrada, COALESCE(SUM(litros_merma), 0) AS merma
+       FROM lote_produccion WHERE estado = 'cerrado' AND strftime('%Y-%m', fecha) = ?`
+    )
+    .get(mes) as { bidones: number; entrada: number; merma: number };
+  const cierre = db.prepare("SELECT estado FROM cierre WHERE tipo = 'mes' AND periodo = ?").get(mes) as
+    | { estado: "cerrado" | "reabierto" }
+    | undefined;
+
+  const gastos_hogar = redondear(hogar);
+  return {
+    mes,
+    etiqueta: MESES_CORTOS[Number(mes.slice(5, 7)) - 1],
+    futuro: mes > mesActual,
+    ventas: base.ventas,
+    ventas_contado: base.ventas_contado,
+    ventas_credito: base.ventas_credito,
+    costo_estimado: base.costo_estimado,
+    margen_bruto: base.margen_bruto,
+    gastos_negocio: base.gastos_negocio,
+    utilidad_operativa: base.utilidad_operativa,
+    gastos_hogar,
+    resultado_despues_hogar: redondear(base.utilidad_operativa - gastos_hogar),
+    cobros: redondear(cobros),
+    bidones: prod.bidones,
+    merma_pct: prod.entrada > 0 ? redondear((prod.merma / prod.entrada) * 100) : null,
+    cierre: cierre?.estado ?? null,
+  };
+}
+
+export function resumenAnio(anio: string): ResumenAnio {
+  const mesActual = mesActualLocal();
+  const meses = Array.from({ length: 12 }, (_, i) =>
+    mesDelAnio(`${anio}-${String(i + 1).padStart(2, "0")}`, mesActual)
+  );
+  const conDatos = meses.filter((m) => m.ventas > 0 || m.gastos_negocio > 0 || m.bidones > 0);
+
+  const sumar = (campo: keyof ResumenAnio["totales"]) =>
+    redondear(meses.reduce((s, m) => s + (m[campo] as number), 0));
+  const totales: ResumenAnio["totales"] = {
+    ventas: sumar("ventas"),
+    ventas_contado: sumar("ventas_contado"),
+    ventas_credito: sumar("ventas_credito"),
+    costo_estimado: sumar("costo_estimado"),
+    margen_bruto: sumar("margen_bruto"),
+    gastos_negocio: sumar("gastos_negocio"),
+    utilidad_operativa: sumar("utilidad_operativa"),
+    gastos_hogar: sumar("gastos_hogar"),
+    resultado_despues_hogar: sumar("resultado_despues_hogar"),
+    cobros: sumar("cobros"),
+    bidones: meses.reduce((s, m) => s + m.bidones, 0),
+  };
+
+  const prodAnio = db
+    .prepare(
+      `SELECT COALESCE(SUM(litros_entrada), 0) AS entrada, COALESCE(SUM(litros_merma), 0) AS merma
+       FROM lote_produccion WHERE estado = 'cerrado' AND strftime('%Y', fecha) = ?`
+    )
+    .get(anio) as { entrada: number; merma: number };
+  const mesesConProduccion = meses.filter((m) => m.bidones > 0).length;
+  const mejor = [...meses].sort((a, b) => b.ventas - a.ventas)[0];
+
+  // Año anterior (mismo cálculo, solo totales)
+  const anioAnt = String(Number(anio) - 1);
+  let ventasAnt = 0;
+  let utilidadAnt = 0;
+  for (let i = 1; i <= 12; i++) {
+    const b = resumenMesBase(`${anioAnt}-${String(i).padStart(2, "0")}`);
+    ventasAnt += b.ventas;
+    utilidadAnt += b.utilidad_operativa;
+  }
+  ventasAnt = redondear(ventasAnt);
+  utilidadAnt = redondear(utilidadAnt);
+
+  // Contraste con el informe, prorrateado a los meses con datos (por si el año está incompleto)
+  const n = conDatos.length;
+  const etiquetaMeses = `${n} ${n === 1 ? "mes" : "meses"}`;
+  const margenOpPct = totales.ventas > 0 ? redondear((totales.utilidad_operativa / totales.ventas) * 100) : null;
+  const mermaPct = prodAnio.entrada > 0 ? redondear((prodAnio.merma / prodAnio.entrada) * 100) : null;
+  const contraste = (indicador: string, real: number, modelo: number, unidad: "Bs" | "%" | "bidones") => ({
+    indicador,
+    real: redondear(real),
+    modelo: redondear(modelo),
+    diferencia_rel_pct: variacionPct(real, modelo),
+    unidad,
+  });
+  const contraste_modelo =
+    n === 0
+      ? []
+      : [
+          contraste(`Ventas (${etiquetaMeses})`, totales.ventas, MODELO_INFORME.ventaMensual * n, "Bs"),
+          contraste(`Utilidad operativa (${etiquetaMeses})`, totales.utilidad_operativa, MODELO_INFORME.utilidadMensual * n, "Bs"),
+          contraste("Margen operativo", margenOpPct ?? 0, MODELO_INFORME.margenOperativo * 100, "%"),
+          contraste(`Bidones procesados (${etiquetaMeses})`, totales.bidones, MODELO_INFORME.bidonesMes * n, "bidones"),
+          contraste("Merma de producción", mermaPct ?? 0, MODELO_INFORME.merma * 100, "%"),
+        ];
+
+  return {
+    anio,
+    anios_disponibles: aniosConDatos(),
+    meses,
+    meses_con_datos: n,
+    totales,
+    margen_bruto_pct: totales.ventas > 0 ? redondear((totales.margen_bruto / totales.ventas) * 100) : null,
+    margen_operativo_pct: margenOpPct,
+    merma_pct: mermaPct,
+    utilizacion_capacidad_pct:
+      mesesConProduccion > 0
+        ? redondear((totales.bidones / (CAPACIDAD_BIDONES_MES * mesesConProduccion)) * 100)
+        : null,
+    mejor_mes: mejor && mejor.ventas > 0 ? { mes: mejor.mes, ventas: mejor.ventas } : null,
+    meses_cerrados: meses.filter((m) => m.cierre === "cerrado").length,
+    anterior: {
+      anio: anioAnt,
+      ventas: ventasAnt,
+      utilidad_operativa: utilidadAnt,
+      hay_datos: ventasAnt > 0 || utilidadAnt !== 0,
+    },
+    variacion_ventas_pct: variacionPct(totales.ventas, ventasAnt),
+    variacion_utilidad_pct: variacionPct(totales.utilidad_operativa, utilidadAnt),
+    contraste_modelo,
+  };
+}
+
+export async function generarExcelAnio(params: { resumen: ResumenAnio; generadoEn: string }): Promise<Buffer> {
+  const { resumen, generadoEn } = params;
+  const wb = new ExcelJS.Workbook();
+  wb.creator = "SIGA 1.0";
+  wb.created = new Date();
+
+  // 1. Mes a mes
+  const h = wb.addWorksheet("Mes a mes");
+  h.addRow([`SIGA 1.0 — Alcohol 96° (Sucre) · Resumen anual ${resumen.anio}`]);
+  h.getCell("A1").font = { bold: true, size: 14, color: { argb: "FF1F3864" } };
+  h.addRow([
+    `Generado el ${generadoEn} · ${resumen.meses_con_datos} meses con datos · ${resumen.meses_cerrados} meses cerrados`,
+  ]);
+  h.addRow([]);
+  const titulos = [
+    "Mes", "Ventas", "Contado", "Crédito", "Costo estimado", "Margen bruto", "Gastos negocio",
+    "Utilidad operativa", "Gastos hogar", "Resultado tras hogar", "Cobros", "Bidones", "Merma %", "Cierre mensual",
+  ];
+  h.addRow(titulos);
+  const filaEnc = h.rowCount;
+  for (const m of resumen.meses) {
+    h.addRow([
+      m.mes, m.ventas, m.ventas_contado, m.ventas_credito, m.costo_estimado, m.margen_bruto, m.gastos_negocio,
+      m.utilidad_operativa, m.gastos_hogar, m.resultado_despues_hogar, m.cobros, m.bidones,
+      m.merma_pct ?? "", m.futuro ? "—" : (m.cierre ?? "abierto"),
+    ]);
+  }
+  const primera = filaEnc + 1;
+  const ultima = h.rowCount;
+  // Fila de totales con fórmulas (se puede verificar en Excel); el resultado guardado es el del sistema
+  const t = resumen.totales;
+  const valoresTotal = [
+    t.ventas, t.ventas_contado, t.ventas_credito, t.costo_estimado, t.margen_bruto, t.gastos_negocio,
+    t.utilidad_operativa, t.gastos_hogar, t.resultado_despues_hogar, t.cobros, t.bidones,
+  ];
+  const filaTotal = h.addRow(["TOTAL"]);
+  valoresTotal.forEach((v, i) => {
+    const col = h.getColumn(i + 2).letter;
+    filaTotal.getCell(i + 2).value = { formula: `SUM(${col}${primera}:${col}${ultima})`, result: v };
+  });
+  filaTotal.font = { bold: true };
+  h.columns.forEach((col, i) => {
+    col.width = i === 0 ? 12 : 16;
+    if (i >= 1 && i <= 10) col.numFmt = FORMATO_BS;
+  });
+  aplicarEstiloHoja(h, filaEnc, titulos.length, ultima);
+
+  // 2. Indicadores y contraste con el informe
+  const hi = wb.addWorksheet("Indicadores");
+  hi.columns = [{ width: 42 }, { width: 22 }, { width: 20 }, { width: 18 }];
+  hi.addRow(["Indicador", "Valor"]);
+  const indicadores: [string, number | string | null][] = [
+    ["Margen bruto %", resumen.margen_bruto_pct],
+    ["Margen operativo %", resumen.margen_operativo_pct],
+    ["Merma de producción %", resumen.merma_pct],
+    ["Utilización de capacidad %", resumen.utilizacion_capacidad_pct],
+    ["Mejor mes", resumen.mejor_mes ? `${resumen.mejor_mes.mes} (Bs ${resumen.mejor_mes.ventas.toFixed(2)})` : "—"],
+    [`Ventas ${resumen.anterior.anio}`, resumen.anterior.ventas],
+    ["Variación de ventas %", resumen.variacion_ventas_pct],
+    ["Variación de utilidad %", resumen.variacion_utilidad_pct],
+  ];
+  for (const [k, v] of indicadores) hi.addRow([k, v ?? "—"]);
+  aplicarEstiloHoja(hi, 1, 2);
+  hi.addRow([]);
+  hi.addRow(["Contraste con el informe", "Real", "Modelo", "Diferencia %"]);
+  const filaContraste = hi.getRow(hi.rowCount);
+  for (let c = 1; c <= 4; c++) {
+    filaContraste.getCell(c).font = ENCABEZADO_FONT;
+    filaContraste.getCell(c).fill = ENCABEZADO_FILL;
+  }
+  for (const c of resumen.contraste_modelo) hi.addRow([c.indicador, c.real, c.modelo, c.diferencia_rel_pct ?? "—"]);
 
   const buf = await wb.xlsx.writeBuffer();
   return Buffer.from(buf);

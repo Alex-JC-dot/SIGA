@@ -43,6 +43,49 @@ export type LoteFila = {
   envasado: string | null; // ej. "16 paq. Alcohol 96° 1 litro"
 };
 
+export type MesDelAnio = {
+  mes: string; // 'YYYY-MM'
+  etiqueta: string; // 'ene', 'feb'…
+  futuro: boolean; // mes que todavía no llegó
+  ventas: number;
+  ventas_contado: number;
+  ventas_credito: number;
+  costo_estimado: number;
+  margen_bruto: number;
+  gastos_negocio: number;
+  utilidad_operativa: number;
+  gastos_hogar: number;
+  resultado_despues_hogar: number;
+  cobros: number;
+  bidones: number;
+  merma_pct: number | null;
+  cierre: "cerrado" | "reabierto" | null; // estado del cierre mensual
+};
+
+export type ResumenAnio = {
+  anio: string;
+  anios_disponibles: string[];
+  meses: MesDelAnio[];
+  meses_con_datos: number;
+  totales: Omit<MesDelAnio, "mes" | "etiqueta" | "futuro" | "cierre" | "merma_pct">;
+  margen_bruto_pct: number | null;
+  margen_operativo_pct: number | null;
+  merma_pct: number | null;
+  utilizacion_capacidad_pct: number | null; // bidones / (130 × meses con producción)
+  mejor_mes: { mes: string; ventas: number } | null;
+  meses_cerrados: number;
+  anterior: { anio: string; ventas: number; utilidad_operativa: number; hay_datos: boolean };
+  variacion_ventas_pct: number | null;
+  variacion_utilidad_pct: number | null;
+  contraste_modelo: Array<{
+    indicador: string;
+    real: number;
+    modelo: number;
+    diferencia_rel_pct: number | null;
+    unidad: "Bs" | "%" | "bidones";
+  }>;
+};
+
 export type SaldoInicialFila = {
   id_venta: number;
   fecha: string;
