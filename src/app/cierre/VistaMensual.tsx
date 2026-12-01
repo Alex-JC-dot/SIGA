@@ -154,7 +154,7 @@ export function VistaMensual() {
           gap: 12,
         }}
       >
-        <label className="no-imprimir" style={{ fontSize: 14, color: "var(--texto-suave)" }}>
+        <label className="no-imprimir" style={{ fontSize: 14, color: "var(--nieve)" }}>
           Mes:{" "}
           <input
             type="month"
@@ -175,7 +175,7 @@ export function VistaMensual() {
         </label>
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
           {!esMesTerminado && (
-            <span style={{ fontSize: 13, color: "var(--texto-suave)" }}>
+            <span style={{ fontSize: 13, color: "var(--nieve)" }}>
               Mes en curso: solo vista previa
             </span>
           )}

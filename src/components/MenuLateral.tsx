@@ -11,14 +11,14 @@ import {
   LayoutDashboard,
   Receipt,
   ShoppingCart,
-  Truck,
   Users,
   Vault,
-  type LucideIcon,
 } from "lucide-react";
-import { Burbujas, LogoGota, Olas } from "./Agua";
+import type { ComponentType } from "react";
+import { LogoGota } from "./Agua";
+import { IconoBidon } from "./Bidon";
 
-type Opcion = { href: string; icono: LucideIcon; texto: string };
+type Opcion = { href: string; icono: ComponentType<{ size?: number; strokeWidth?: number }>; texto: string };
 
 // Menú de la Figura 5, agrupado por secciones. Se agregaron "Gastos" (destino negocio/hogar)
 // y "Cierre de caja".
@@ -27,7 +27,7 @@ const GRUPOS: { titulo?: string; opciones: Opcion[] }[] = [
   {
     titulo: "Operación",
     opciones: [
-      { href: "/compras", icono: Truck, texto: "Compras de alcohol" },
+      { href: "/compras", icono: IconoBidon, texto: "Compras de alcohol" },
       { href: "/produccion", icono: Factory, texto: "Producción y envasado" },
       { href: "/ventas", icono: ShoppingCart, texto: "Ventas y despachos" },
       { href: "/inventario", icono: Boxes, texto: "Inventario" },
@@ -76,22 +76,13 @@ export function MenuLateral() {
         ))}
       </div>
 
-      <div className="menu-pie">
-        <Burbujas cantidad={6} />
-        <Olas
-          alto={110}
-          capas={[
-            { color: "rgba(95,180,229,0.26)", amplitud: 10, nivel: 28, duracion: 18 },
-            { color: "rgba(47,111,181,0.5)", amplitud: 8, nivel: 46, duracion: 13, inversa: true },
-            { color: "rgba(4,13,32,0.92)", amplitud: 7, nivel: 64, duracion: 10 },
-          ]}
-        />
-        <div className="usuario">
-          <CircleUserRound size={30} strokeWidth={1.5} />
-          <div>
-            <strong>Propietaria</strong>
-            <span>Administración</span>
-          </div>
+      <div className="usuario">
+        <span className="usuario-avatar">
+          <CircleUserRound size={22} strokeWidth={1.6} />
+        </span>
+        <div>
+          <strong>Propietaria</strong>
+          <span>Administración</span>
         </div>
       </div>
     </nav>

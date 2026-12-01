@@ -1,7 +1,7 @@
-// Convierte una imagen a WebP liviana para usarla como fondo del sistema.
+// Convierte una imagen a WebP liviana (capturas, ilustraciones).
 //
 //   npm run optimizar-imagen -- <entrada> <salida.webp> [ancho máximo]
-//   npm run optimizar-imagen -- images/fondo_water3.png public/fondos/fondo.webp 2560
+//   npm run optimizar-imagen -- images/captura.png docs/capturas/captura.webp 1600
 //
 // Usa "sharp", que ya viene instalado con Next.js.
 import sharp from "sharp";

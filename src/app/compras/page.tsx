@@ -1,7 +1,8 @@
 "use client";
 // Compras de alcohol
 import { useState, type FormEvent } from "react";
-import { Banknote, Droplet, Truck } from "lucide-react";
+import { Banknote, Truck } from "lucide-react";
+import { IconoBidon } from "@/components/Bidon";
 import { Indicador } from "@/components/Indicador";
 import { Estado, Tabla } from "@/components/Tabla";
 import { bs, fechaCorta, importe, numero } from "@/lib/formato";
@@ -69,7 +70,7 @@ export default function PaginaCompras() {
       </header>
 
       <section className="tarjetas">
-        <Indicador icono={Droplet} titulo="Alcohol a granel" valor={`${numero(granel)} L`}>
+        <Indicador icono={IconoBidon} titulo="Alcohol a granel" valor={`${numero(granel)} L`}>
           ≈ {numero(granel / LITROS_POR_BIDON)} bidones en el local
         </Indicador>
         <Indicador icono={Banknote} tono="verde" titulo="Compras del mes" valor={bs(totalMes)}>

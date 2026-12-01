@@ -2,7 +2,8 @@
 // Producción y envasado
 // Un lote = un bidón de 200 L: se ABRE al posicionarlo en la línea y se CIERRA al terminar de envasar.
 import { useRef, useState, type FormEvent } from "react";
-import { Clock, Droplets, Factory, PackageOpen } from "lucide-react";
+import { Clock, Droplets, PackageOpen } from "lucide-react";
+import { IconoBidon } from "@/components/Bidon";
 import { Indicador } from "@/components/Indicador";
 import { Estado, Tabla } from "@/components/Tabla";
 import { fechaCorta, numero } from "@/lib/formato";
@@ -33,7 +34,7 @@ export default function PaginaProduccion() {
 
       {r && (
         <section className="tarjetas">
-          <Indicador icono={Factory} titulo="Bidones procesados" valor={`${r.bidones_mes}`}>
+          <Indicador icono={IconoBidon} titulo="Bidones procesados" valor={`${r.bidones_mes}`}>
             {numero((r.bidones_mes / r.capacidad_mes) * 100)} % de la capacidad ({r.capacidad_mes}/mes)
           </Indicador>
           <Indicador

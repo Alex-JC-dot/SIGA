@@ -1,5 +1,5 @@
 // Recuadro de indicador para las pantallas de trabajo (mismo estilo que las tarjetas del Tablero).
-import type { LucideIcon } from "lucide-react";
+import type { ComponentType } from "react";
 import type { ReactNode } from "react";
 
 export function Indicador({
@@ -12,7 +12,7 @@ export function Indicador({
   titulo: string;
   valor: string;
   children?: ReactNode;
-  icono?: LucideIcon;
+  icono?: ComponentType<{ size?: number; strokeWidth?: number }>;
   tono?: "celeste" | "verde" | "rojo";
 }) {
   return (

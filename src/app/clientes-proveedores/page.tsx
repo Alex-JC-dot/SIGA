@@ -1,6 +1,7 @@
 "use client";
 // Clientes, proveedores y deudas anteriores al sistema.
 import { useState, type FormEvent } from "react";
+import { ResumenClientes } from "@/components/Resumenes";
 import { Tabla } from "@/components/Tabla";
 import { bs, fechaCorta } from "@/lib/formato";
 import type { Cliente, Proveedor, SaldoInicialFila } from "@/lib/tipos";
@@ -13,6 +14,7 @@ export default function PaginaClientesProveedores() {
       <header className="encabezado">
         <h1>Clientes y proveedores</h1>
       </header>
+      <ResumenClientes />
       <SeccionClientes />
       <SeccionSaldosIniciales />
       <SeccionProveedores />

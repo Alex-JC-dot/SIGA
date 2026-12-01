@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { MenuLateral } from "@/components/MenuLateral";
-import { AguaOndas } from "@/components/AguaOndas";
 import { Preloader } from "@/components/Preloader";
 import "./globals.css";
 
@@ -21,11 +20,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       </head>
       <body>
         <Preloader />
-        {/* Fondo del área de trabajo: agua profunda con ondas al pasar el mouse + velo oscuro */}
-        <div className="fondo-app" aria-hidden="true">
-          <AguaOndas imagen="/fondos/fondo.webp" gotasCadaMs={7000} perturbacion={0.03} />
-          <div className="fondo-velo" />
-        </div>
         <div className="ventana">
           <MenuLateral />
           <main className="contenido">{children}</main>

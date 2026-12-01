@@ -1,6 +1,7 @@
 "use client";
 // Inventario
 import { useEffect, useState, type FormEvent } from "react";
+import { ResumenInventario } from "@/components/Resumenes";
 import { Estado, Tabla } from "@/components/Tabla";
 import { bs, fechaCorta, hoy, importe, numero } from "@/lib/formato";
 import type { AjusteInventario, InventarioFila, Producto } from "@/lib/tipos";
@@ -213,6 +214,7 @@ export default function PaginaInventario() {
         <h1>Inventario</h1>
         {datos && <span className="info">Alcohol a granel: {numero(datos.alcoholLitros)} L</span>}
       </header>
+      <ResumenInventario productos={datos?.productos} alcoholLitros={datos?.alcoholLitros} ajustes={ajustes} />
 
       {/* Saldos por presentación con edición de stock mínimo y ubicación */}
       <section className="panel">
@@ -369,7 +371,7 @@ export default function PaginaInventario() {
               <input
                 value={productoConteo ? String(productoConteo.saldo_paquetes) : "—"}
                 readOnly
-                style={{ background: "rgba(95, 180, 229, 0.07)", color: "var(--texto-suave)" }}
+                style={{ background: "var(--nieve)", color: "var(--texto-suave)" }}
               />
             </label>
 
@@ -398,7 +400,7 @@ export default function PaginaInventario() {
                 }
                 readOnly
                 style={{
-                  background: "rgba(95, 180, 229, 0.07)",
+                  background: "var(--nieve)",
                   fontWeight: 600,
                   color:
                     diferencia === null || diferencia === 0

@@ -75,7 +75,7 @@ El sistema se abre con Microsoft Edge (viene con Windows 10); si no está, con C
 
 ## Información técnica
 
-**Tecnologías:** Next.js 16 + React 19 + TypeScript, base de datos SQLite local (`data/siga.db`), efecto de agua con WebGL.
+**Tecnologías:** Next.js 16 + React 19 + TypeScript, base de datos SQLite local (`data/siga.db`).
 
 ### Comandos
 
@@ -113,7 +113,7 @@ src/
 │   ├── reportes/                 Reportes del mes y del año (usan las vistas del cierre)
 │   ├── clientes-proveedores/     Clientes, proveedores y deudas anteriores
 │   └── api/<módulo>/route.ts     Servidor de cada módulo
-├── components/                   Menú, tablas, indicadores, elementos de agua, pantalla de entrada
+├── components/                   Menú, tablas, indicadores, bidón y logo de la gota, pantalla de entrada
 └── lib/
     ├── schema.ts                 Las 13 tablas de la base de datos
     ├── db.ts                     Conexión a SQLite y migraciones

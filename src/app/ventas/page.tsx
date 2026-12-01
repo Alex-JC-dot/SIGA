@@ -1,6 +1,7 @@
 "use client";
 // Ventas y despachos
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { ResumenVentas } from "@/components/Resumenes";
 import { Estado, Tabla } from "@/components/Tabla";
 import { bs, fechaCorta, hoy, importe, numero } from "@/lib/formato";
 import type { Cliente, CreditoCliente, InventarioFila, Producto, VentaFila } from "@/lib/tipos";
@@ -176,6 +177,7 @@ export default function PaginaVentas() {
       <header className="encabezado">
         <h1>Ventas y despachos</h1>
       </header>
+      <ResumenVentas ventas={ventas} />
 
       {/* Panel del formulario */}
       <section className="panel">
@@ -296,7 +298,7 @@ export default function PaginaVentas() {
                     return (
                       <tr
                         key={linea.id}
-                        style={sinStock ? { background: "rgba(229, 72, 77, 0.15)" } : undefined}
+                        style={sinStock ? { background: "var(--rojo-fondo)" } : undefined}
                       >
                         <td>
                           <select

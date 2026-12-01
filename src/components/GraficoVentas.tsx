@@ -84,8 +84,8 @@ export function GraficoVentas({ datos }: { datos: PuntoVenta[] }) {
         <svg width={ancho} height={ALTO} role="img" aria-hidden="true">
           <defs>
             <linearGradient id="relleno-ventas" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#5fb4e5" stopOpacity="0.28" />
-              <stop offset="1" stopColor="#5fb4e5" stopOpacity="0.02" />
+              <stop offset="0" stopColor="#4A7FA7" stopOpacity="0.22" />
+              <stop offset="1" stopColor="#4A7FA7" stopOpacity="0.02" />
             </linearGradient>
           </defs>
 

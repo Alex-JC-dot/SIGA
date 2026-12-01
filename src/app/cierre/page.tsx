@@ -245,7 +245,7 @@ export default function PaginaCierre() {
         <h1>Cierre de caja</h1>
         {pestana === "dia" && (
           <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-            <label className="no-imprimir" style={{ fontSize: 13.5, color: "var(--texto-suave)" }}>
+            <label className="no-imprimir" style={{ fontSize: 13.5, color: "var(--nieve)" }}>
               Fecha:{" "}
               <input
                 type="date"
@@ -530,7 +530,7 @@ export default function PaginaCierre() {
 
           <div
             style={{
-              background: "rgba(6, 20, 46, 0.55)",
+              background: "var(--nieve)",
               border: "1px solid var(--borde)",
               borderRadius: 6,
               padding: 16,
@@ -580,7 +580,7 @@ export default function PaginaCierre() {
                     infoDif.tono === "verde"
                       ? "var(--verde)"
                       : infoDif.tono === "amarillo"
-                        ? "#f2c46d"
+                        ? "var(--amarillo)"
                         : "var(--rojo)",
                 }}
               >

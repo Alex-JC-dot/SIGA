@@ -1,6 +1,7 @@
 "use client";
 // Cuentas por cobrar
 import { useCallback, useEffect, useState, type FormEvent } from "react";
+import { ResumenCobros } from "@/components/Resumenes";
 import { Estado, Tabla } from "@/components/Tabla";
 import { bs, fechaCorta, hoy, importe } from "@/lib/formato";
 import type {
@@ -205,6 +206,7 @@ export default function PaginaCobros() {
         <h1>Cuentas por cobrar</h1>
         <span className="info">Total por cobrar: {bs(total)}</span>
       </header>
+      <ResumenCobros cuentas={datos} antiguedad={antiguedad} />
 
       {/* Formulario de cobro en cascada */}
       <section className="panel">
