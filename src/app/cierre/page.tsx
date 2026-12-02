@@ -508,7 +508,8 @@ export default function PaginaCierre() {
                         type="number"
                         min="0"
                         step="1"
-                        value={cant}
+                        placeholder="0"
+                        value={cant || ""}
                         onChange={(e) => actualizarDenominacion(d.clave, e.target.value)}
                         disabled={estaCerrado}
                         style={{

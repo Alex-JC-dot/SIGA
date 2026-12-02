@@ -132,6 +132,13 @@ export default function PaginaVentas() {
       });
       return;
     }
+    if (lineas.some((l) => l.paquetes <= 0)) {
+      setMensaje({
+        ok: false,
+        texto: "Hay líneas sin cantidad. Escriba cuántos paquetes lleva o quite la línea.",
+      });
+      return;
+    }
     const lineasValidas = lineas.filter((l) => l.id_producto > 0 && l.paquetes > 0);
     if (lineasValidas.length === 0) {
       setMensaje({ ok: false, texto: "La venta debe tener al menos una línea de producto." });
@@ -343,10 +350,12 @@ export default function PaginaVentas() {
                             type="number"
                             min={1}
                             step={1}
-                            value={linea.paquetes}
+                            placeholder="0"
+                            value={linea.paquetes || ""}
                             onChange={(e) =>
                               actualizarLinea(linea.id, {
-                                paquetes: Math.max(1, Math.trunc(Number(e.target.value))),
+                                // 0 = campo vacío mientras se escribe; se valida al registrar.
+                                paquetes: Math.max(0, Math.trunc(Number(e.target.value) || 0)),
                               })
                             }
                             style={{

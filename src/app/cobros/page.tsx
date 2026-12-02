@@ -138,7 +138,9 @@ export default function PaginaCobros() {
 
   function cambiarVenta(nuevoIdVenta: string) {
     setIdVenta(nuevoIdVenta);
-    setMonto("");
+    // Se llena solo con lo que falta cobrar; la dueña puede bajarlo si le pagan una parte.
+    const venta = pendientesVisibles.find((v) => String(v.id_venta) === nuevoIdVenta);
+    setMonto(venta ? venta.saldo.toFixed(2) : "");
     setMensaje(null);
   }
 
@@ -164,6 +166,13 @@ export default function PaginaCobros() {
     }
     if (!Number.isFinite(importeNum) || importeNum <= 0) {
       setMensaje({ ok: false, texto: "El importe debe ser mayor que cero." });
+      return;
+    }
+    if (ventaSeleccionada && importeNum > ventaSeleccionada.saldo + 0.005) {
+      setMensaje({
+        ok: false,
+        texto: `El importe no puede ser mayor a lo que se debe (${bs(ventaSeleccionada.saldo)}).`,
+      });
       return;
     }
 
@@ -262,9 +271,15 @@ export default function PaginaCobros() {
               <input
                 type="number"
                 min="0.01"
+                max={ventaSeleccionada ? ventaSeleccionada.saldo.toFixed(2) : undefined}
                 step="0.01"
                 value={monto}
-                onChange={(e) => setMonto(e.target.value)}
+                onChange={(e) => {
+                  // Solo se puede bajar: si escribe más de lo que se debe, vuelve al saldo.
+                  const v = e.target.value;
+                  const tope = ventaSeleccionada?.saldo ?? Infinity;
+                  setMonto(Number(v) > tope ? tope.toFixed(2) : v);
+                }}
                 disabled={!ventaSeleccionada}
                 required
               />
@@ -320,7 +335,7 @@ export default function PaginaCobros() {
                 opacity: ventaSeleccionada ? 1 : 0.5,
               }}
             >
-              Cobrar saldo total
+              Volver al saldo total
             </button>
             {ventaSeleccionada && (
               <span style={{ fontSize: 13.5, color: "var(--texto-suave)" }}>
