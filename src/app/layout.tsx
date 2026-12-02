@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { MenuLateral } from "@/components/MenuLateral";
+import { Marco } from "@/components/Marco";
 import { Preloader } from "@/components/Preloader";
 import "./globals.css";
 
@@ -20,14 +20,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       </head>
       <body>
         <Preloader />
-        <div className="ventana">
-          <MenuLateral />
-          <main className="contenido">{children}</main>
-          <footer className="barra-estado">
-            <span>Base de datos local con respaldo semanal en memoria externa</span>
-            <span>Prototipo desarrollado para el emprendimiento — Proyecto Final IND-210</span>
-          </footer>
-        </div>
+        <Marco>{children}</Marco>
       </body>
     </html>
   );

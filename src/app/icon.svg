@@ -1,20 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <defs>
     <linearGradient id="fondo" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#1b4b9b"/>
-      <stop offset="1" stop-color="#0b1f44"/>
+      <stop offset="0" stop-color="#1A3D63"/>
+      <stop offset="1" stop-color="#0A1931"/>
     </linearGradient>
     <linearGradient id="agua" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#8fd3f5"/>
-      <stop offset="1" stop-color="#2f6fb5"/>
+      <stop offset="0" stop-color="#B3CFE5"/>
+      <stop offset="1" stop-color="#4A7FA7"/>
     </linearGradient>
-    <clipPath id="gota">
-      <path d="M32 9 C32 9 15 29 15 40 A17 17 0 0 0 49 40 C49 29 32 9 32 9 Z"/>
+    <clipPath id="botella">
+      <path d="M26.9,8.6 H37.9 V12.25 C37.9,17 44.7,20 44.7,26.75 V53 C44.7,56 42,58.5 33,58.5 C24,58.5 20.8,56 20.8,53 V26 C20.8,20 26.9,18 26.9,13.7 Z"/>
     </clipPath>
   </defs>
   <rect width="64" height="64" rx="14" fill="url(#fondo)"/>
-  <g clip-path="url(#gota)">
-    <path d="M0 36 Q8 32 16 36 T32 36 T48 36 T64 36 V64 H0 Z" fill="url(#agua)"/>
+  <g clip-path="url(#botella)">
+    <path d="M0 31 Q8 28.5 16 31 T32 31 T48 31 T64 31 V64 H0 Z" fill="url(#agua)"/>
   </g>
-  <path d="M32 9 C32 9 15 29 15 40 A17 17 0 0 0 49 40 C49 29 32 9 32 9 Z" fill="none" stroke="#eaf6fd" stroke-width="3.5" stroke-linejoin="round"/>
+  <g fill="none" stroke="#F6FAFD" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M26.9,7.6 A5.5,1.9 0 1 0 37.9,7.6 A5.5,1.9 0 1 0 26.9,7.6 Z"/>
+    <path d="M26.9,9.4 V13.7 C26.9,18 20.8,20 20.8,26 V52.9 C20.8,55 22.5,56.2 25,56.4"/>
+    <path d="M37.9,8.6 V12.25 C37.9,17 44.7,20 44.7,26.75 V33.3 C44.7,34.5 44,35.2 43,35.2 H29.3 A4.35,4.35 0 0 0 29.3,43.9 H42.5 C43.8,43.9 44.7,44.8 44.7,46 V51.4 C44.7,53.5 43.5,55.4 41,56.3"/>
+    <path d="M24.8,56.6 A8.2,1.9 0 1 0 41.2,56.6 A8.2,1.9 0 1 0 24.8,56.6 Z"/>
+  </g>
 </svg>

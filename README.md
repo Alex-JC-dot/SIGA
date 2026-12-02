@@ -57,6 +57,16 @@ Si Windows muestra *"Windows protegió su PC"* al abrir un `.bat`: **Más inform
 | **"Respaldar SIGA en USB"** en el escritorio (`Respaldar en USB.bat`) | **Cada semana**: copia la base de datos a la memoria USB, en la carpeta `SIGA-respaldos`. Se puede hacer con el sistema abierto |
 | `Crear acceso directo.bat` | **Una sola vez**: crea los accesos del escritorio con el ícono de la gota |
 | `Preparar base limpia.bat` | **Una sola vez, al instalar**: borra los datos de ejemplo y deja solo las 5 presentaciones. Pide escribir **SI**, cierra SIGA si está abierto y guarda antes un respaldo |
+| `Restablecer contraseña.bat` | **Si se olvida la contraseña**: la borra (pide escribir **SI**). Los datos no se tocan; al abrir SIGA se crea una nueva |
+
+### Acceso con contraseña
+
+SIGA pide **usuario y contraseña** cada vez que se abre.
+
+- **La primera vez** pide crearlos (contraseña de al menos 4 caracteres).
+- La sesión se cierra al cerrar la ventana, con el botón de salida junto a "Propietaria" en el menú, o sola a las 12 horas.
+- Tras 5 intentos fallidos seguidos, hay que esperar 30 segundos.
+- La contraseña se guarda cifrada en `data\acceso.json`, aparte de la base de datos: **Preparar base limpia no la borra**, y los respaldos al USB no la llevan.
 
 El sistema se abre con Microsoft Edge (viene con Windows 10); si no está, con Chrome o el navegador por defecto.
 
@@ -65,7 +75,7 @@ El sistema se abre con Microsoft Edge (viene con Windows 10); si no está, con C
 ## Empezar con datos reales
 
 1. Doble clic en **`Preparar base limpia.bat`** y escribir **SI**.
-2. Abrir SIGA y, en **Inventario → Catálogo**, revisar los precios vigentes.
+2. Abrir SIGA, crear el usuario y la contraseña de la propietaria y, en **Inventario → Catálogo**, revisar los precios vigentes.
 3. En **Clientes y proveedores**, cargar los clientes y proveedores.
 4. En **Clientes y proveedores → Deudas anteriores al sistema**, cargar lo que cada cliente ya debía, con la fecha en que se originó la deuda. Aparece en Cuentas por cobrar, pero no cuenta como venta del día ni del mes.
 5. En **Inventario → Conteo físico**, cargar los paquetes que hay en el local.

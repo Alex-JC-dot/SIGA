@@ -1,14 +1,14 @@
 "use client";
 // Pantalla de entrada (≈4,4 s), una vez por sesión:
 //   1. la página queda desenfocada detrás de un velo azul;
-//   2. la gota aparece en su lugar, de borrosa a nítida;
+//   2. la botella aparece en su lugar, de borrosa a nítida;
 //   3. las letras S·I·G·A aparecen una tras otra (solo se van haciendo visibles);
-//   4. las letras se desvanecen en el mismo orden, luego la gota y el subtítulo,
+//   4. las letras se desvanecen en el mismo orden, luego la botella y el subtítulo,
 //      y la página vuelve a enfocarse.
 // Se salta con un clic o con Esc. Si el equipo pide "reducir movimiento", no se muestra.
 // El script de layout.tsx agrega la clase "sin-intro" si ya se vio en esta sesión.
 import { useEffect, useState } from "react";
-import { LogoGota } from "./Agua";
+import { LogoSiga } from "./Agua";
 
 export function Preloader() {
   const [visible, setVisible] = useState(true);
@@ -40,7 +40,7 @@ export function Preloader() {
       <div className="preloader-centro">
         <div className="preloader-marca">
           <div className="preloader-gota">
-            <LogoGota tamano={74} />
+            <LogoSiga tamano={110} />
           </div>
           <div className="preloader-palabra">
             {/* --i = posición de la letra: el CSS la usa para que aparezcan y se desvanezcan en orden */}

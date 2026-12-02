@@ -1,7 +1,7 @@
 "use client";
 // Tablero principal (Figura 5 del informe): resumen del mes.
 import { Calculator, CalendarDays, Factory, HandCoins, ShoppingCart, TriangleAlert, Truck, type LucideIcon } from "lucide-react";
-import { LogoGota } from "@/components/Agua";
+import { LogoSiga } from "@/components/Agua";
 import { Bidon, IconoBidon } from "@/components/Bidon";
 import { GraficoVentas } from "@/components/GraficoVentas";
 import { Estado, Tabla } from "@/components/Tabla";
@@ -23,7 +23,7 @@ export default function PaginaTablero() {
   if (!t) {
     return (
       <div className="cargando">
-        <LogoGota tamano={56} />
+        <LogoSiga tamano={76} />
         <span>Cargando datos…</span>
       </div>
     );

@@ -5,6 +5,11 @@
 //   const { datos, error, recargar } = useDatos<Compra[]>("/api/compras");
 import { useCallback, useEffect, useState } from "react";
 
+/** Si la sesión venció (12 h) mientras la pantalla estaba abierta, vuelve al login. */
+function irAlLogin(): void {
+  window.location.href = "/login";
+}
+
 export function useDatos<T>(url: string) {
   const [datos, setDatos] = useState<T | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -12,6 +17,7 @@ export function useDatos<T>(url: string) {
   const recargar = useCallback(async () => {
     try {
       const r = await fetch(url, { cache: "no-store" });
+      if (r.status === 401) return irAlLogin();
       const json = await r.json();
       if (!r.ok) throw new Error(json.error ?? `Error ${r.status}`);
       setDatos(json as T);
@@ -36,6 +42,7 @@ export async function enviar<T = unknown>(url: string, cuerpo: unknown, metodo =
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(cuerpo),
   });
+  if (r.status === 401) irAlLogin();
   const json = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error(json.error ?? `Error ${r.status}`);
   return json as T;

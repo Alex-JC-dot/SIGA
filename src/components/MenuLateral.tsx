@@ -9,13 +9,14 @@ import {
   FileText,
   HandCoins,
   LayoutDashboard,
+  LogOut,
   Receipt,
   ShoppingCart,
   Users,
   Vault,
 } from "lucide-react";
 import type { ComponentType } from "react";
-import { LogoGota } from "./Agua";
+import { LogoSiga } from "./Agua";
 import { IconoBidon } from "./Bidon";
 
 type Opcion = { href: string; icono: ComponentType<{ size?: number; strokeWidth?: number }>; texto: string };
@@ -46,12 +47,17 @@ const GRUPOS: { titulo?: string; opciones: Opcion[] }[] = [
   { titulo: "Catálogos", opciones: [{ href: "/clientes-proveedores", icono: Users, texto: "Clientes y proveedores" }] },
 ];
 
+async function cerrarSesion() {
+  await fetch("/api/sesion", { method: "DELETE" }).catch(() => {});
+  window.location.href = "/login";
+}
+
 export function MenuLateral() {
   const ruta = usePathname();
   return (
     <nav className="menu">
       <div className="marca">
-        <LogoGota tamano={42} />
+        <LogoSiga tamano={58} />
         <div>
           <strong>SIGA</strong>
           <span>Alcohol 96 grados · Sucre</span>
@@ -84,6 +90,9 @@ export function MenuLateral() {
           <strong>Propietaria</strong>
           <span>Administración</span>
         </div>
+        <button type="button" className="boton-salir" onClick={cerrarSesion} title="Cerrar sesión" aria-label="Cerrar sesión">
+          <LogOut size={18} strokeWidth={1.8} />
+        </button>
       </div>
     </nav>
   );
